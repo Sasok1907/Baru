@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Barû : chaque information sur le Moyen-Orient, le Sahel et l'Ukraine reçoit une note de confiance.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barû</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one column. The feed of scored claims comes first; the scoring rule and the source reputations that feed it sit below. */
+:root{
+  --bg:#f4f5f7; --surface:#ffffff; --ink:#131a2a; --muted:#5b6478; --line:#dfe2ea;
+  --accent:#1f3fa8; --accent-soft:#e6ebfa; --track:#e9ebf1;
+  --good:#1d7a4f; --warn:#a86a00; --bad:#b3362b;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1320; --surface:#161d2e; --ink:#e8ebf3; --muted:#9aa3b8; --line:#28314a;
+    --accent:#8ea6ff; --accent-soft:#1f2a4d; --track:#232c44;
+    --good:#5fcf9a; --warn:#e6b455; --bad:#ff8a7d; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1320; --surface:#161d2e; --ink:#e8ebf3; --muted:#9aa3b8; --line:#28314a;
+  --accent:#8ea6ff; --accent-soft:#1f2a4d; --track:#232c44;
+  --good:#5fcf9a; --warn:#e6b455; --bad:#ff8a7d; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:32px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:40px;font-weight:700;letter-spacing:.01em}
+h2{font-size:24px;font-weight:600}
+p{margin:0}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+header{display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand small{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+.lede{font-size:18px;max-width:60ch}
+.notice{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;font-size:14px;max-width:70ch}
+section{display:flex;flex-direction:column;gap:14px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.chip:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--st);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:8px 16px}
+.item .meta{grid-column:1/-1;font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.item .claim{font-size:18px;font-weight:600;line-height:1.3;text-wrap:balance}
+.conf{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:104px}
+.conf b{font-family:var(--mono);font-size:26px;font-weight:500;line-height:1;color:var(--st)}
+.conf b small{font-size:13px;color:var(--muted)}
+.pill{font-size:12px;font-weight:600;border:1px solid var(--st);color:var(--st);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.item .body{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.by{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.by span.l{color:var(--muted)}
+.tag{font-size:12px;border-radius:4px;padding:1px 7px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+.tag.plain{background:var(--track);color:var(--muted)}
+.tag.against{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+.why{max-width:70ch}
+.s-good{--st:var(--good)} .s-prob{--st:var(--accent)} .s-warn{--st:var(--warn)} .s-bad{--st:var(--bad)}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
+td.num{font-family:var(--mono);white-space:nowrap}
+.src{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.src summary{list-style:none;cursor:pointer;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.src summary::-webkit-details-marker{display:none}
+.who{display:flex;flex-direction:column;gap:4px;min-width:0}
+.who .name{font-weight:600}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.score{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.score b{font-family:var(--mono);font-size:18px;font-weight:500}
+.bar{width:80px;height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.detail{border-top:1px solid var(--line);padding:12px 16px 14px;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 18px}
+.crit div{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.crit .row{display:flex;justify-content:space-between;flex-direction:row}
+.crit .bar{width:100%}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;max-width:70ch}
+@media (max-width:480px){h1{font-size:32px}.item .claim{font-size:16px}.conf{min-width:84px}.conf b{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov. 2026</small></div>
+    <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
+    <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
+  </header>
+
+  <section id="fil">
+    <div class="sec-head">
+      <h2>Le fil</h2>
+      <div class="filters" id="filters" role="group" aria-label="Filtrer par terrain"></div>
+    </div>
+    <div class="list" id="feed"></div>
+  </section>
+
+  <section id="calcul">
+    <h2>Comment la note est calculée</h2>
+    <p class="muted" style="max-width:70ch">La note part de la meilleure source qui porte l'information, puis elle est ajustée. Règle provisoire, à régler au fil des événements.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Situation</th><th>Effet</th></tr></thead>
+      <tbody>
+        <tr><td>Point de départ : réputation de la meilleure source qui porte l'information</td><td class="num">score × 20</td></tr>
+        <tr><td>Deux sources indépendantes ou plus, avec leur propre collecte, concordent</td><td class="num">+10</td></tr>
+        <tr><td>L'information n'est portée que par des relais, sans collecte propre</td><td class="num">−15</td></tr>
+        <tr><td>Une autre source la conteste ou la contredit</td><td class="num">−15</td></tr>
+        <tr><td>Elle ne vient que d'une partie au conflit</td><td class="num">départ à 40</td></tr>
+        <tr><td>Bornes</td><td class="num">5 à 95</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted" style="font-size:14px;max-width:70ch">85 et plus : confirmé. 60 à 84 : probable. 40 à 59 : non confirmé. Moins de 40 : douteux.</p>
+  </section>
+
+  <footer>Heures en UTC. Barû suit en continu un ensemble de sources ouvertes, dont la liste et les notes individuelles ne sont pas publiées. Les acteurs cités sont ceux qui sont à l'origine d'une déclaration.</footer>
+</div>
+
+<script>
+/* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
+const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
+const FEED=[
+ {t:"15 nov. 08:39",terrain:"militaire",ev:"Yémen · Bab el-Mandeb",claim:"Les forces sudistes yéménites annoncent leur retrait de l'aéroport de Dhubab et de la zone de Bab el-Mandeb, pour se redéployer vers Aden",by:[],partyOnly:true,actors:["Forces armées du Sud (camp gouvernemental yéménite)"],
+  why:"Tout repose sur le communiqué d'une partie au conflit, lu par une agence et un média régional sans collecte sur place. C'est toutefois un aveu : la force annonce son propre repli, qu'elle justifie par la sécurité d'Aden et des provinces voisines, le renforcement des lignes de front et la levée du siège de Taëz, avec l'appui de la coalition. Que les Houthis contrôlent désormais la zone qui surplombe le détroit est une déduction de l'agence, pas un fait constaté : aucune entrée houthie sur place n'est rapportée, aucune réaction houthie ni saoudienne relevée. Le camp gouvernemental disait avoir repris Dhubab en octobre."},
+ {t:"15 nov. 04:27",terrain:"militaire",ev:"Bahreïn · Golfe",claim:"Sirènes et explosions à Bahreïn dimanche avant l'aube : les Gardiens de la révolution disent avoir lancé six drones sur un radar américain de la base de Riffa, Bahreïn dit avoir tout intercepté",by:[[A,4.1],[A,2.8]],actors:["Gardiens de la révolution","Force de défense de Bahreïn","Ministère bahreïni de l'Intérieur"],
+  why:"L'attaque elle-même est établie : un journaliste d'agence a entendu sirènes et explosions vers 01:00 UTC, des habitants une seconde série vers 03:30, et le ministère de l'Intérieur a diffusé deux alertes. Le reste oppose deux parties : les Gardiens revendiquent six drones sur un radar de défense aérienne et répètent que le détroit d'Ormuz est fermé, l'armée bahreïnie dit avoir déjoué plusieurs attaques aériennes iraniennes. Ni dégât ni victime annoncés, aucune image, aucun commentaire américain relevé. Un second média reprend les mêmes éléments sans collecte distincte. Deuxième revendication en trois jours contre un radar américain à Bahreïn ; celle du 13 novembre avait été démentie par le commandement américain."},
+ {t:"15 nov. 00:19",terrain:"militaire",ev:"Mer Noire · Roumanie",claim:"Trois navires de commerce ont été touchés par des drones en deux jours au large de Sulina, près des côtes roumaines ; origine des drones non établie",by:[[A,3.4]],actors:["Ministre roumain de la Défense"],
+  why:"Rapportée par un média ukrainien qui compile la presse roumaine, sans collecte propre : une seule source suivie à ce stade. Un cargo sous pavillon des Palaos a été touché le 13 novembre au soir à une douzaine de kilomètres de la côte, grue endommagée ; un pétrolier grec et un vraquier l'ont été le 14 au soir près de Sulina, à 35 minutes d'intervalle, avec des incendies éteints par les équipages. Aucune victime. Le ministre roumain de la Défense confirme qu'une enquête est ouverte et ne désigne aucun auteur ; son ministère signale une cible aérienne détectée à l'est de l'île des Serpents et le décollage de deux F-16. Aucune réaction russe ni ukrainienne relevée."},
+ {t:"15 nov. 06:27",terrain:"militaire",ev:"Ukraine",claim:"L'armée de l'air ukrainienne dit que la Russie a lancé 132 drones dans la nuit, dont 106 neutralisés, avec des impacts sur 20 sites",by:[],partyOnly:true,actors:["Armée de l'air ukrainienne"],
+  why:"Décompte d'une partie au conflit, repris par un média ukrainien sans vérification propre. Bilan provisoire arrêté au matin, l'attaque étant encore en cours selon le communiqué ; 78 des drones seraient à réaction. Aucun missile mentionné, aucune victime annoncée à ce stade, sites touchés non nommés. Pas de commentaire russe relevé."},
+ {t:"15 nov. 05:55",terrain:"militaire",ev:"Russie · Taganrog",claim:"Le gouverneur de Rostov dit qu'une attaque de drones a tué un ingénieur et endommagé deux postes électriques à Taganrog dans la nuit ; trafic ferroviaire suspendu",by:[],partyOnly:true,actors:["Gouverneur de la région de Rostov"],
+  why:"Bilan donné par une partie au conflit et repris par deux médias ukrainiens : un mort, l'ingénieur en chef d'un poste électrique, et quatre blessés par des débris tombés sur une route et une station-service. L'un des postes alimente le réseau ferré ; un pont routier est aussi touché et fermé. Le gouverneur parle d'une cinquantaine de drones abattus sur la région. Un média russe indépendant désigne, par analyse de sources ouvertes, un poste de 220 kV qui dessert la zone industrielle. Aucune revendication ukrainienne relevée."},
+ {t:"15 nov. 02:59",terrain:"militaire",ev:"Arabie saoudite · Yémen",claim:"La coalition saoudienne dit avoir intercepté dimanche deux missiles balistiques houthis tirés vers Riyad et trois drones au-dessus de la Province orientale",by:[],partyOnly:true,actors:["Coalition saoudienne"],
+  why:"Annonce d'une partie au conflit, faite par son porte-parole sur un réseau social et reprise par deux agences sans vérification propre. Ni dégât ni victime mentionnés. Les versions divergent sur les drones : trois sur la Province orientale selon une agence, tandis qu'un média ne rapporte que les deux missiles et rappelle les deux drones de samedi. Aucune revendication houthie relevée pour ces tirs. Annonce distincte de celle de samedi."},
+ {t:"15 nov. 01:00",terrain:"militaire",ev:"Gaza · Khan Younès",claim:"Le Hamas confirme la mort de Samir Abou Younès, commandant de sa brigade de Rafah, dans une frappe israélienne samedi à Al-Mawasi",by:[[A,3.5],[A,2.8]],actors:["Brigades Al-Qassam (Hamas)","Armée israélienne"],
+  why:"Les deux camps concordent sur l'essentiel : la branche armée du Hamas annonce la mort de son commandant, l'armée israélienne dit avoir visé samedi un haut commandant du Hamas à Khan Younès, sans le nommer selon l'un des deux médias. Un seul a une collecte propre : du personnel médical lui indique que les victimes ont été conduites à l'hôpital Nasser, et il a vérifié une vidéo tournée près de l'hôpital. La frappe a touché une tente de déplacés selon l'un, une rue selon l'autre ; deux blessés ou « plusieurs ». Frappe aérienne ou de drone selon les versions. Mise à jour du 15 novembre : un troisième média rapporte que l'armée israélienne confirme désormais sa mort et dit l'avoir frappé dans le sud de la bande de Gaza."},
+ {t:"14 nov. 17:15",terrain:"diplomatique",ev:"Arabie saoudite · États-Unis",claim:"L'ambassade américaine à Riyad avertit que les hostilités houthies contre l'Arabie saoudite peuvent s'étendre rapidement au-delà de la zone",by:[[A,4.1]],actors:["Ambassade des États-Unis à Riyad"],
+  why:"Alerte de sécurité publique de l'ambassade, rapportée par une agence : une seule collecte, sur un texte officiel. L'ambassade évoque des attaques contre des aéroports civils et des infrastructures, avec des victimes civiles, et appelle les Américains à une prudence accrue. La note porte sur la réalité de l'alerte. Sa date n'est pas nette : samedi selon l'agence, vendredi selon un analyste ; elle prolonge des alertes déjà émises début novembre."},
+ {t:"14 nov. 14:54",terrain:"diplomatique",ev:"Gaza · Khan Younès",claim:"Dix-huit pays, dont la Turquie, l'Arabie saoudite, l'Égypte et le Qatar, condamnent la frappe israélienne sur l'hôpital Nasser de Khan Younès",by:[[A,3.5],[A,3.5]],actors:["Ministère turc des Affaires étrangères","Armée israélienne","Ministère de la Santé de Gaza"],
+  why:"Déclaration commune des ministres des Affaires étrangères, publiée par Ankara et lue par deux médias à partir du même texte. Elle juge la frappe contraire au droit humanitaire et demande à Israël de respecter le cessez-le-feu et de lever les restrictions sur l'aide. Le bilan de six morts vient du ministère de la Santé de Gaza, tenu par le Hamas ; l'armée israélienne dit avoir visé un commandant du Hamas, sans confirmer son sort. La date de la frappe varie selon les versions, du 11 au 12 novembre. La note porte sur la réalité de la déclaration."},
+ {t:"14 nov. 13:17",terrain:"militaire",ev:"Arabie saoudite · Yémen",claim:"La coalition saoudienne dit avoir intercepté et détruit samedi deux drones houthis lancés vers Riyad et le sud du royaume",by:[],partyOnly:true,actors:["Coalition saoudienne"],
+  why:"Annonce d'une partie au conflit, faite par son porte-parole sur un réseau social et reprise par deux agences sans vérification propre. Ni cible, ni dégât, ni victime mentionnés. Aucune revendication houthie correspondante relevée pour samedi ; les Houthis avaient revendiqué vendredi soir des drones sur l'aéroport de Riyad, sans que le lien soit établi."},
+ {t:"14 nov. 09:46",terrain:"militaire",ev:"Yémen · Taëz",claim:"Les autorités houthies disent qu'une frappe aérienne saoudienne a tué 12 civils et en a blessé 14 sur un marché de la province de Taëz",by:[],partyOnly:true,actors:["Ministère de la Santé houthi (Sanaa)"],
+  why:"Version d'une partie au conflit, diffusée par une agence iranienne proche des Gardiens de la révolution et relevée par un analyste qui précise qu'aucune agence internationale ne l'a reprise. Ni le marché, ni le district, ni l'heure ne sont donnés ; aucune image. Pas de commentaire de la coalition ni du gouvernement yéménite. Les Houthis présentent leurs tirs sur Aden, Lahj et le Jawf comme une riposte."},
+ {t:"14 nov. 06:54",terrain:"diplomatique",ev:"Ukraine · Russie · États-Unis",claim:"La Maison-Blanche dit que ses émissaires Witkoff et Kushner préparent ce qui pourrait être le plus grand échange de prisonniers de la guerre",by:[[A,3.5]],actors:["Maison-Blanche (porte-parole adjointe)","Volodymyr Zelensky"],
+  why:"Message public d'une porte-parole adjointe de la Maison-Blanche, vu dans le direct d'un seul média. Zelensky avait évoqué cet échange après sa rencontre de Dublin avec les deux émissaires et dit que Moscou et Washington l'avaient confirmé. Aucun chiffre, aucune date, aucune confirmation russe relevée."},
+ {t:"14 nov. 13:53",terrain:"militaire",ev:"Gaza · Jabaliya",claim:"Une frappe de drone israélienne a tué deux Palestiniens à Jabaliya, dans le nord de la bande de Gaza",by:[[A,3.5],[A,3.5]],actors:["Directeur de l'hôpital Al-Shifa","Armée israélienne"],
+  why:"Bilan donné à une agence par le directeur de l'hôpital qui a reçu les victimes ; un hôpital de campagne américain signale plusieurs blessés, sans chiffre. L'armée israélienne reconnaît la frappe et dit avoir visé deux membres du Hamas : les deux camps s'accordent sur la frappe et le nombre de morts, pas sur l'identité des victimes. Un second média reprend les mêmes éléments sans collecte distincte."},
+ {t:"14 nov. 13:41",terrain:"militaire",ev:"Iran · île de Qeshm",claim:"Les Gardiens de la révolution disent avoir abattu un drone américain MQ-1 au-dessus de l'île de Qeshm samedi vers 11:00 UTC",by:[],partyOnly:true,actors:["Gardiens de la révolution"],
+  why:"Version d'une partie au conflit, reprise par deux agences sans vérification. Le communiqué parle d'un « nouveau système » de défense aérienne et d'un dix-septième drone de ce type détruit, décompte qui n'engage que lui. Aucune image, aucun commentaire américain relevé. Annonce distincte de celle du 13 novembre près de Kuhestak."},
+ {t:"14 nov. 13:28",terrain:"militaire",ev:"Russie · Samara, Lipetsk",claim:"L'Ukraine dit avoir frappé le 13 novembre la station pétrolière de Samara, nœud des exportations de brut russe, et l'aérodrome militaire de Lipetsk-2",by:[],partyOnly:true,actors:["État-major ukrainien","SBU (service de sécurité ukrainien)"],
+  why:"Tout vient du côté ukrainien, repris par plusieurs médias ukrainiens sans vérification propre. Le SBU revendique des drones à longue portée sur la station proche de Prosvet, à environ 950 km des lignes, et parle de réservoirs détruits, constat qu'il dit préliminaire. L'état-major ajoute, à Lipetsk-2, un hangar de matériel de maintenance, un réservoir de carburant et le poste de commandement. Aucune réaction russe ni image indépendante relevée."},
+ {t:"14 nov. 12:27",terrain:"militaire",ev:"Détroit d'Ormuz",claim:"La marine iranienne annonce un second pétrolier en feu samedi matin à l'est du détroit, ce qui porterait à cinq les navires touchés en 24 heures",by:[],partyOnly:true,actors:["Marine de l'armée iranienne"],
+  why:"Version d'une partie au conflit, diffusée par la télévision d'État et une agence proche des Gardiens, reprise par deux médias dont l'un précise que rien n'est vérifié. Navire non nommé, accusé d'être entré en zone « restreinte », systèmes de suivi éteints. Le total de cinq est celui de la marine iranienne ; une agence n'en compte que trois depuis vendredi soir. Aucun avis maritime correspondant relevé, pas de commentaire américain sur les annonces du jour."},
+ {t:"14 nov. 10:31",terrain:"diplomatique",ev:"Ukraine · États-Unis",claim:"Zelensky affirme que Washington a évoqué une adhésion de l'Ukraine à l'OTAN en échange d'un retrait ukrainien du Donbass",by:[[A,3.5],[A,3.5]],actors:["Volodymyr Zelensky"],
+  why:"Propos tenus devant des journalistes et rapportés par deux médias à partir du même échange. Zelensky dit que la question lui a été posée pour la première fois, qu'il soumettrait toute proposition aux Ukrainiens et qu'aucun territoire occupé ne serait reconnu comme russe ; il ajoute que Washington exclut l'envoi de troupes américaines. La note porte sur la réalité de ses propos : aucune confirmation américaine officielle relevée, aucune réaction russe."},
+ {t:"14 nov. 10:51",terrain:"militaire",ev:"Russie · Belgorod",claim:"Les autorités de Belgorod disent qu'un drone ukrainien a tué trois membres d'une même famille dans une maison de Proletarski",by:[],partyOnly:true,actors:["Cellule de crise de la région de Belgorod"],
+  why:"Bilan donné par une partie au conflit, repris par une agence qui précise que rien n'est vérifié de façon indépendante : un couple et sa fille de 24 ans. Les mêmes autorités annoncent huit blessés dans la région. Pas de commentaire ukrainien relevé."},
+ {t:"14 nov. 10:00",terrain:"militaire",ev:"Ukraine · Odessa",claim:"L'Ukraine dit qu'une frappe russe sur un site électrique a privé de courant environ 50 000 abonnés dans le nord de la région d'Odessa",by:[],partyOnly:true,actors:["DTEK (opérateur ukrainien)","Gouverneur d'Odessa","Armée de l'air ukrainienne"],
+  why:"Tout vient du côté ukrainien, repris par trois médias sans vérification propre : l'opérateur du réseau, qui dit le site déjà visé plusieurs fois, et le gouverneur, qui ne signale aucune victime. L'armée de l'air ukrainienne annonce 96 drones russes lancés dans la nuit, dont 81 neutralisés, et des impacts sur huit sites. Le ministère russe de la Défense dit avoir visé des sites énergétiques liés à l'industrie de défense."},
+ {t:"14 nov. 08:54",terrain:"militaire",ev:"Détroit d'Ormuz",claim:"La marine iranienne dit qu'un pétrolier a pris feu samedi matin après avoir heurté une mine à l'est du détroit",by:[],partyOnly:true,actors:["Marine de l'armée iranienne"],
+  why:"Version d'une partie au conflit, diffusée par la télévision d'État et reprise par plusieurs agences ; l'une précise ne pas avoir pu la vérifier. Navire non nommé, accusé de naviguer en zone interdite, systèmes de suivi éteints. Annonce distincte de celle des Gardiens de la révolution vendredi soir : cela ferait trois pétroliers annoncés touchés depuis vendredi soir. Aucun avis maritime correspondant relevé ; l'armée américaine maintient que les routes principales sont déminées."},
+ {t:"14 nov. 07:46",terrain:"diplomatique",ev:"ONU · détroit d'Ormuz",claim:"L'ONU fait état d'au moins 25 marins tués dans le détroit d'Ormuz et ses abords depuis le début de la guerre en février",by:[[A,2.8],[A,3.5]],actors:["Khaled Khiari (secrétaire général adjoint de l'ONU)","Organisation maritime internationale"],
+  why:"Bilan donné vendredi devant le Conseil de sécurité par un responsable de l'ONU, rapporté par deux médias à partir de la même séance publique. L'Organisation maritime internationale recense environ 135 incidents visant des navires entre le 1er mars et le 11 novembre, dont 35 en octobre, le mois le plus lourd. Le bilan s'arrête au 11 novembre : il ne compte pas les annonces iraniennes des trois derniers jours."},
+ {t:"14 nov. 00:25",terrain:"diplomatique",ev:"États-Unis · Iran",claim:"Rubio juge de nouvelles frappes contre l'Iran inutiles : la pression économique suffit, dit-il",by:[[A,3.5],[A,3.4]],actors:["Marco Rubio"],
+  why:"Discours public du secrétaire d'État américain vendredi à Washington, rapporté par deux médias à partir du même discours. Il définit la victoire comme l'absence d'arme nucléaire iranienne et reconnaît le coût de la guerre pour les Américains. La note porte sur la réalité des propos, pas sur la suite des opérations."},
+ {t:"14 nov. 00:15",terrain:"diplomatique",ev:"États-Unis · Chine · Russie",claim:"La Maison-Blanche annonce une rencontre à trois Trump, Xi et Poutine jeudi à Shenzhen ; la guerre en Iran y sera abordée, pas l'Ukraine",by:[[A,4],[A,3.5]],actors:["Maison-Blanche"],
+  why:"La rencontre est annoncée par une porte-parole de la Maison-Blanche ; l'ordre du jour vient de responsables américains anonymes entendus par deux agences lors du même point de presse. Le Kremlin commente la rencontre sans la démentir ; pas de confirmation chinoise relevée. Aucun accord sur les arsenaux nucléaires n'est attendu selon Washington. Zelensky dit craindre un partage de zones d'influence."},
+ {t:"13 nov. 23:26",terrain:"diplomatique",ev:"Turquie · Arabie saoudite · Pakistan",claim:"La Turquie a publié au Journal officiel la loi ratifiant le pacte de défense conclu à La Mecque avec l'Arabie saoudite et le Pakistan",by:[[A,3.4],[A,3.3]],actors:["Journal officiel turc"],
+  why:"Acte public, rapporté par deux médias dont une agence d'État turque. La loi entre en vigueur à sa publication ; le Parlement l'avait votée le 5 novembre, l'accord avait été signé le 7 août. Le contenu précis des engagements n'est pas détaillé."},
+ {t:"13 nov. 22:53",terrain:"diplomatique",ev:"ONU · Iran · Golfe",claim:"Au Conseil de sécurité, l'Iran promet une riposte « immédiate et décisive » à toute nouvelle attaque américaine ou israélienne",by:[[A,3.5],[A,3.5],[A,3.4]],actors:["Représentant adjoint de l'Iran à l'ONU"],
+  why:"Séance publique, demandée par Bahreïn, rapportée par trois médias qui n'y ont pas de collecte distincte. L'Iran dit ne pas avoir fermé la porte à la diplomatie. Les pays du Golfe affirment avoir essuyé plus de 7 000 missiles et drones iraniens depuis février, chiffre qui n'engage qu'eux ; Washington accuse l'Iran de menacer la navigation."},
+ {t:"13 nov. 21:10",terrain:"militaire",ev:"Arabie saoudite · Yémen",claim:"Les Houthis revendiquent des attaques de drones sur l'aéroport de Riyad et sur une station de pompage de l'oléoduc Est-Ouest",by:[],partyOnly:true,actors:["Porte-parole houthi"],
+  why:"Revendication d'une partie au conflit, diffusée par la télévision houthie. Elle ajoute des tirs de missiles balistiques sur des troupes à Jazan, dans le Jawf, à Lahj et à Aden, avec des dizaines de victimes annoncées. Aucun commentaire saoudien relevé, rien de vérifié de façon indépendante."},
+ {t:"13 nov. 20:55",terrain:"militaire",ev:"Détroit d'Ormuz",claim:"Les Gardiens de la révolution disent que deux pétroliers, dont un superpétrolier, ont pris feu vendredi soir après avoir heurté des mines dans le sud du détroit",by:[],partyOnly:true,actors:["Marine des Gardiens de la révolution"],
+  why:"Version d'une partie au conflit, reprise par plusieurs agences sans vérification. Navires non nommés, accusés d'avoir emprunté une route « non autorisée », radars éteints. Aucun avis maritime correspondant relevé, pas de commentaire américain. Annonce distincte de celles des 12 et 13 novembre."},
+ {t:"13 nov. 16:40",terrain:"militaire",ev:"Liban · Beyrouth",claim:"L'armée libanaise annonce avoir saisi un dépôt d'armes à Msharrafieh, dans la banlieue sud de Beyrouth, et arrêté une personne",by:[[A,4],[A,3.3]],actors:["Armée libanaise"],
+  why:"Communiqué de l'armée, lu par deux agences qui n'ont pas de collecte propre sur place. La note porte sur la réalité de l'annonce. L'armée ne dit ni à qui appartenaient les armes, ni leur nature, ni leur quantité. Aucune réaction du Hezbollah relevée."},
+ {t:"13 nov. 15:51",terrain:"diplomatique",ev:"Turquie · Qatar",claim:"La Turquie et le Qatar ont signé à Istanbul un accord de défense mutuelle",by:[[A,3.5],[A,3.5]],actors:["Présidence turque"],
+  why:"Annonce de la présidence turque après la rencontre entre Erdogan et l'émir du Qatar, reprise par deux médias à partir du même communiqué. Le texte et les clauses de l'accord ne sont pas publiés ; pas de communiqué qatari relevé à ce stade."},
+ {t:"13 nov. 08:19",terrain:"diplomatique",ev:"Iran · AIEA",claim:"L'Iran a fait savoir à l'AIEA que la surveillance de son programme nucléaire ne peut pas reprendre tant qu'il est sous menace militaire",by:[[A,3.5]],actors:["AIEA (rapport confidentiel)"],
+  why:"Tirée d'un rapport confidentiel de l'AIEA rapporté par une agence : une seule collecte à l'origine. L'AIEA demande à l'Iran de laisser revenir ses inspecteurs sur les sites frappés. Pas de déclaration publique iranienne relevée sur ce point."},
+ {t:"13 nov. 06:34",terrain:"militaire",ev:"Détroit d'Ormuz",claim:"Un gazier a explosé sur une mine dans l'est du détroit après avoir ignoré des avertissements répétés",by:[],partyOnly:true,actors:["Gardiens de la révolution"],
+  why:"Version d'une partie au conflit, diffusée par l'agence d'État iranienne. Navire non nommé. Une agence précise ne pas avoir pu vérifier, et l'organisme britannique de sécurité maritime n'avait aucun signalement correspondant. Ce serait le cinquième navire annoncé touché par l'Iran en deux jours."},
+ {t:"13 nov. 02:23",terrain:"militaire",ev:"Bahreïn · Golfe",claim:"Les Gardiens de la révolution disent avoir frappé un radar d'alerte américain à Bahreïn, en riposte à la frappe sur Sirik",by:[],partyOnly:true,contested:true,actors:["Gardiens de la révolution"],against:["CENTCOM"],
+  why:"Version d'une partie au conflit, démentie par l'autre : le commandement américain dit avoir abattu deux drones d'attaque en route vers Bahreïn, sans blessé ni dégât. Aucune image, aucune réaction de Bahreïn, sollicité par une agence. Rien n'est vérifié de façon indépendante."},
+ {t:"13 nov. 01:44",terrain:"militaire",ev:"Russie · Volgograd, Rostov",claim:"Une attaque massive de drones ukrainiens a visé la Russie dans la nuit : incendies à la raffinerie de Volgograd et sur un site industriel de Rostov-sur-le-Don",by:[[A,3.5],[A,3.5]],multi:true,actors:["Gouverneurs de Volgograd et de Rostov","Ministère russe de la Défense"],
+  why:"Deux médias avec leur propre collecte concordent, et les gouverneurs russes des deux régions reconnaissent l'attaque et les incendies. Le chiffre de 1 198 drones abattus vient du seul ministère russe de la Défense ; le bilan de sept morts dans trois régions vient des autorités locales russes. Pas de revendication de l'état-major ukrainien relevée."},
+ {t:"13 nov. 02:23",terrain:"militaire",ev:"Sirik · détroit d'Ormuz",claim:"La frappe sur Sirik est américaine et visait une tour de télécommunications",by:[],partyOnly:true,actors:["Gardiens de la révolution"],
+  why:"Version d'une partie au conflit, diffusée par une agence iranienne. L'origine américaine avait été avancée sans source par un relais dès la soirée du 12, puis reprise comme un fait par un analyste. Aucune confirmation américaine relevée à ce stade."},
+ {t:"12 nov. 19:08",terrain:"militaire",ev:"Sirik · détroit d'Ormuz",claim:"Une frappe « ennemie » de nature militaire a touché Sirik, sur la côte iranienne du détroit",by:[],partyOnly:true,actors:["Sources officielles iraniennes"],
+  why:"Annonce de l'agence d'État iranienne, reprise telle quelle par une agence. Ni cible, ni bilan, ni auteur désigné. Les premières explosions avaient été signalées vers 17:35 par un relais, puis un média iranien avait parlé d'explosions de nature incertaine, peut-être des tirs de semonce."},
+ {t:"12 nov. 16:27",terrain:"militaire",ev:"Détroit d'Ormuz",claim:"L'Iran annonce que quatre pétroliers ont été touchés par des explosions dans le détroit en moins de 24 heures",by:[[A,4.17],[A,4],[A,3.25],[R,3.5],[R,3.38]],multi:true,actors:["Marine des Gardiens de la révolution","Armée iranienne"],
+  why:"Deux communiqués distincts, lus séparément par plusieurs agences. La note porte sur la réalité des annonces, pas sur les faits : le total de quatre additionne les deux communiqués, sans preuve qu'il s'agisse de navires différents."},
+ {t:"12 nov. 14:05",terrain:"militaire",ev:"Détroit d'Ormuz",claim:"Deux autres pétroliers ont pris feu jeudi après-midi après avoir heurté des mines à l'est du détroit",by:[],partyOnly:true,actors:["Armée iranienne"],
+  why:"Version d'une partie au conflit, diffusée par la télévision d'État. Navires non nommés, aucune confirmation extérieure."},
+ {t:"12 nov. 13:13",terrain:"militaire",ev:"Golfe · Émirats",claim:"Un pétrolier a été touché mercredi par un projectile non identifié au nord-ouest de Ras al-Khaïmah : incendie en salle des machines, équipage évacué",by:[[A,4.17],[R,3.38]],actors:["UKMTO (marine britannique)"],
+  why:"Avis de l'organisme britannique de sécurité maritime, repris par une agence et un relais. Une seule collecte à l'origine. Incident distinct des pétroliers annoncés par l'Iran."},
+ {t:"12 nov. 04:22",terrain:"militaire",ev:"Détroit d'Ormuz",claim:"Les deux superpétroliers ont explosé sur des mines navales",by:[],partyOnly:true,contested:true,actors:["Médias d'État iraniens"],against:["CENTCOM"],
+  why:"Version d'une partie au conflit. Le communiqué des Gardiens ne donne lui-même aucune cause, et le commandement américain affirmait la veille que les routes principales étaient libres de mines."},
+ {t:"12 nov. 04:22",terrain:"militaire",ev:"Détroit d'Ormuz",claim:"Deux superpétroliers chargés de plus de 4 millions de barils ont été immobilisés par des explosions mercredi soir",by:[],partyOnly:true,actors:["Marine des Gardiens de la révolution"],
+  why:"Version d'une partie au conflit. Aucun navire nommé, aucun avis maritime correspondant, pas de commentaire américain. Une agence précise ne pas avoir pu vérifier."},
+ {t:"11 nov. 15:24",terrain:"diplomatique",ev:"Russie · Iran",claim:"Moscou maintient son offre de reprendre l'uranium enrichi iranien et laisse la décision à Téhéran",by:[[R,3]],relayOnly:true,actors:["Ministère russe des Affaires étrangères"],
+  why:"Déclaration de la porte-parole russe, vue chez un seul relais qui reprend une agence d'État. Aucune agence suivie ne l'a encore portée."},
+ {t:"11 nov. 12:06",terrain:"militaire",ev:"Iran · États-Unis",claim:"L'Iran menace de frapper des bases américaines éloignées, jusqu'en Europe, en cas de nouvelle attaque",by:[[A,4.375],[A,4.25]],multi:true,actors:["Mohsen Rezaei"],
+  why:"Menace rapportée par deux agences à partir de deux chaînes différentes. La note porte sur la réalité de la déclaration, pas sur la capacité de l'Iran à l'exécuter."},
+ {t:"11 nov. 10:26",terrain:"diplomatique",ev:"Iran · États-Unis",claim:"Le chef de la sécurité iranienne exclut que la moindre « particule » d'uranium enrichi quitte l'Iran",by:[[A,4.375],[A,4.25],[R,3.25],[R,2.67]],multi:true,actors:["Mohsen Rezaei"],
+  why:"Propos télévisés, cités par deux agences à partir de deux chaînes différentes et repris par plusieurs relais. Les versions concordent, à un mot près."},
+ {t:"11 nov. 10:26",terrain:"diplomatique",ev:"Iran · Russie",claim:"Téhéran a prévenu Moscou : l'uranium restera en Iran et servira à des navires et sous-marins à propulsion nucléaire",by:[[A,4.375],[R,3.25],[R,2.67]],actors:["Mohsen Rezaei"],
+  why:"Rapportée par une agence qui attribue chaque phrase à l'intéressé, puis reprise par des relais. Une seule collecte à l'origine."},
+ {t:"11 nov. 10:26",terrain:"diplomatique",ev:"Iran · États-Unis",claim:"Aucune négociation n'est en cours entre Téhéran et Washington",by:[],partyOnly:true,contested:true,actors:["Mohsen Rezaei"],against:["Maison-Blanche"],
+  why:"Version d'une partie au conflit. Washington parle au contraire d'une dynamique positive après ses échanges avec le médiateur qatari."},
+ {t:"9 nov. 22:40",terrain:"diplomatique",ev:"États-Unis · Iran",claim:"Trump juge une reprise des frappes contre l'Iran « très improbable »",by:[[J,4.25],[R,3.25]],
+  why:"Déclaration publique, rapportée par un journaliste disposant de ses propres sources et reprise par un relais."},
+ {t:"9 nov. 19:46",terrain:"diplomatique",ev:"États-Unis · Iran",claim:"Washington aurait accepté que l'Iran enrichisse l'uranium à 3,67 %",by:[[R,3.25]],relayOnly:true,
+  why:"Portée par un seul relais, au conditionnel, sans source d'origine identifiée. Aucune confirmation officielle à ce stade."},
+ {t:"9 nov. 00:04",terrain:"diplomatique",ev:"États-Unis · Qatar",claim:"Trump reçoit lundi le Premier ministre du Qatar, médiateur avec l'Iran",by:[[J,4.25],[R,3.25]],multi:true,actors:["Maison-Blanche"],
+  why:"Annoncée par un journaliste à sources, attribuée à la Maison-Blanche, puis confirmée par la tenue de la rencontre."},
+ {t:"8 nov. 08:32",terrain:"militaire",ev:"Riyad",claim:"Un missile a frappé directement la tour Aramco, il ne s'agit pas de débris",by:[[C,3.75]],contested:true,against:["Ministère saoudien de l'Énergie"],
+  why:"Affirmée par un analyste rapide mais sans présence sur place. Un témoin cité par une agence va dans ce sens, Riyad parle de débris d'interception."},
+ {t:"8 nov. 09:20",terrain:"militaire",ev:"Riyad",claim:"La tour Aramco est endommagée sur plusieurs étages",by:[[A,4.5],[A,4.25],[R,3.25]],multi:true,
+  why:"Deux agences avec leurs propres témoins sur place, plus des images géolocalisées."},
+ {t:"8 nov. 10:12",terrain:"militaire",ev:"Riyad",claim:"Simple « tentative » d'attaque, dégâts limités",by:[],partyOnly:true,contested:true,actors:["Ministère saoudien de l'Énergie"],against:["Témoins de deux agences"],
+  why:"Version d'une partie au conflit, contredite par des témoins sur place."},
+ {t:"8 nov. 10:26",terrain:"militaire",ev:"Riyad · Arabie saoudite",claim:"Six opérations houthies ont atteint l'aéroport de Riyad et des sites Aramco",by:[],partyOnly:true,actors:["Porte-parole houthi"],
+  why:"Revendication d'une partie au conflit. Seule l'atteinte à la tour Aramco est vérifiée de façon indépendante."},
+ {t:"8 nov. 05:01",terrain:"militaire",ev:"Riyad",claim:"Des missiles balistiques ont été tirés du Yémen vers Riyad",by:[[C,3.75],[A,4.5]],multi:true,actors:["Coalition saoudienne"],
+  why:"Alerte donnée par un analyste, explosions entendues par des journalistes d'agence, interceptions annoncées par la coalition."}
+];
+function conf(i){
+  let s=i.partyOnly?40:Math.max(...i.by.map(b=>b[1]))*20;
+  if(i.multi)s+=10; if(i.relayOnly)s-=15; if(i.contested)s-=15;
+  return Math.round(Math.max(5,Math.min(95,s)));
+}
+const status=s=>s>=85?["Confirmé","s-good"]:s>=60?["Probable","s-prob"]:s>=40?["Non confirmé","s-warn"]:["Douteux","s-bad"];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const PL={[A]:"agences",[J]:"journalistes à sources",[C]:"analystes",[R]:"relais"};
+function kinds(by){const c={};by.forEach(b=>c[b[0]]=(c[b[0]]||0)+1);return Object.entries(c).map(([k,n])=>n>1?n+" "+PL[k]:"1 "+k.toLowerCase())}
+let terrain="tous";
+try{terrain=localStorage.getItem("baru-terrain")||"tous"}catch(e){}
+function renderFilters(){
+  const el=document.getElementById("filters");
+  el.innerHTML=[["tous","Tout"],["militaire","Militaire"],["diplomatique","Diplomatique"]].map(([k,l])=>`<button class="chip" type="button" id="f-${k}" data-k="${k}" aria-pressed="${k===terrain}">${l}</button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{terrain=b.dataset.k;try{localStorage.setItem("baru-terrain",terrain)}catch(e){};renderFilters();renderFeed();}));
+}
+function renderFeed(){
+  document.getElementById("feed").innerHTML=FEED.filter(i=>terrain==="tous"||i.terrain===terrain).map(i=>{
+    const s=conf(i),[label,cls]=status(s);
+    const by=kinds(i.by).map(n=>`<span class="tag">${esc(n)}</span>`).join("")+(i.actors||[]).map(n=>`<span class="tag plain">${esc(n)}</span>`).join("");
+    const ag=(i.against||[]).map(n=>`<span class="tag against">${esc(n)}</span>`).join("");
+    return `<article class="item ${cls}"><span class="meta">${esc(i.t)} UTC · ${esc(i.ev)}</span><span class="claim">${esc(i.claim)}</span><span class="conf"><b>${s}<small>/100</small></b><span class="pill">${label}</span></span><div class="body"><div class="by"><span class="l">Portée par</span>${by}</div>${ag?`<div class="by"><span class="l">Contestée par</span>${ag}</div>`:""}<p class="why">${esc(i.why)}</p></div></article>`;
+  }).join("");
+}
+renderFilters();renderFeed();
+</script>
+</body>
+</html>
