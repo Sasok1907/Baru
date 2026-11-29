@@ -121,7 +121,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
         <tr><td>Bornes</td><td class="num">5 à 95</td></tr>
       </tbody>
     </table></div>
-    <p class="muted" style="font-size:14px;max-width:70ch">85 et plus : confirmé. 60 à 84 : probable. 40 à 59 : non confirmé. Moins de 40 : douteux.</p>
+    <p class="muted" style="font-size:14px;max-width:70ch">85 et plus : confirmé. 60 à 84 : probable. 40 à 59 : à confirmer. Moins de 40 : douteux.</p>
   </section>
 
   <footer>Heures en UTC. Barû suit en continu un ensemble de sources ouvertes, dont la liste et les notes individuelles ne sont pas publiées. Les acteurs cités sont ceux qui sont à l'origine d'une déclaration.</footer>
@@ -243,7 +243,7 @@ function conf(i){
   if(i.multi)s+=10; if(i.relayOnly)s-=15; if(i.contested)s-=15;
   return Math.round(Math.max(5,Math.min(95,s)));
 }
-const status=s=>s>=85?["Confirmé","s-good"]:s>=60?["Probable","s-prob"]:s>=40?["Non confirmé","s-warn"]:["Douteux","s-bad"];
+const status=s=>s>=85?["Confirmé","s-good"]:s>=60?["Probable","s-prob"]:s>=40?["À confirmer","s-warn"]:["Douteux","s-bad"];
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const PL={[A]:"agences",[J]:"journalistes à sources",[C]:"analystes",[R]:"relais"};
 function kinds(by){const c={};by.forEach(b=>c[b[0]]=(c[b[0]]||0)+1);return Object.entries(c).map(([k,n])=>n>1?n+" "+PL[k]:"1 "+k.toLowerCase())}
