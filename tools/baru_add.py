@@ -8,7 +8,7 @@ Usage :
 
 nouvelles.json : liste d'entrées, la plus récente en premier. Une entrée :
   {"t":"29 nov. 20:54","terrain":"militaire","ev":"Estonie · Narva","claim":"...","by":[["R",3.5]],
-   "relayOnly":true,"actors":["..."],"against":[["A",4]],"why":"..."}
+   "relayOnly":true,"type":"photo|officielle|fait|analyse","actors":["..."],"against":[["A",4]],"why":"..."}
 Types de sources : A=Agence, J=Journaliste à sources, C=Analyste, R=Relais. Jamais de noms de comptes.
 Le fichier --private-names (hors dépôt) contient un nom de source par ligne : si l'un d'eux
 apparaît dans index.html, le script refuse d'écrire.
@@ -41,6 +41,8 @@ def to_js(e):
     parts = [f't:{js_str(e["t"])}', f'terrain:{js_str(e["terrain"])}', f'ev:{js_str(e["ev"])}', f'claim:{js_str(e["claim"])}',
              "by:[" + ",".join(f"[{b[0]},{b[1]}]" for b in e["by"]) + "]"]
     parts += [f"{f}:true" for f in FLAGS if e.get(f)]
+    if e.get("type"):
+        parts.append("k:" + js_str(e["type"]))
     parts.append("actors:" + js_str(e.get("actors", [])))
     if e.get("against"):
         parts.append("against:[" + ",".join(f"[{b[0]},{b[1]}]" for b in e["against"]) + "]")
