@@ -69,6 +69,11 @@ section{display:flex;flex-direction:column;gap:14px}
 .tag.against{background:transparent;border:1px solid var(--bad);color:var(--bad)}
 .why{max-width:70ch}
 .s-good{--st:var(--good)} .s-prob{--st:var(--accent)} .s-warn{--st:var(--warn)} .s-bad{--st:var(--bad)} .s-none{--st:var(--muted)}
+.s-false{--st:#e10600}
+.item.s-false{border-color:#e10600;background:rgba(225,6,0,.07)}
+.s-false .claim{color:#e10600;text-decoration:line-through;text-decoration-thickness:1px}
+.s-false .pill{background:#e10600;color:#fff;border-color:#e10600}
+.s-false .upnote{color:#e10600;font-weight:600}
 .scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
 table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
 th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
@@ -123,7 +128,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
         <tr><td>Bornes</td><td class="num">5 à 95</td></tr>
       </tbody>
     </table></div>
-    <p class="muted" style="font-size:14px;max-width:70ch">85 et plus : confirmé. 60 à 84 : probable. 40 à 59 : à confirmer. Moins de 40 : peu fiable. Un astérisque (*) à côté de « confirmé » signale une information d'abord publiée sous ce seuil, puis confirmée ensuite.</p>
+    <p class="muted" style="font-size:14px;max-width:70ch">85 et plus : confirmé. 60 à 84 : probable. 40 à 59 : à confirmer. Moins de 40 : peu fiable. Un astérisque (*) à côté de « confirmé » signale une information d'abord publiée sous ce seuil, puis confirmée ensuite. Une information démentie passe en rouge, barrée, avec la mention « Info démentie ».</p>
   </section>
 
   <footer>Heures en UTC. Barû suit en continu un ensemble de sources ouvertes, dont la liste et les notes individuelles ne sont pas publiées. Les acteurs cités sont ceux qui sont à l'origine d'une déclaration.</footer>
@@ -286,10 +291,10 @@ function renderFilters(){
 }
 function renderFeed(){
   document.getElementById("feed").innerHTML=FEED.filter(i=>terrain==="tous"||i.terrain===terrain).map(i=>{
-    const s=conf(i),st0=status(s),stale=st0[0]==="À confirmer"&&ageH(i.t)>72,lab0=stale?"Info sans confirmation":st0[0],cls=stale?"s-none":st0[1],up=i.first&&s>=85,label=lab0+(up?"<span class=\"aster\" title=\"Publiée d'abord sous le seuil « confirmé »\">*</span>":"");
+    const den=!!i.denied,s0=conf(i),s=den?0:s0,st0=status(s),stale=st0[0]==="À confirmer"&&ageH(i.t)>72,lab0=den?"Info démentie":stale?"Info sans confirmation":st0[0],cls=den?"s-false":stale?"s-none":st0[1],up=!den&&i.first&&s>=85,label=lab0+(up?"<span class=\"aster\" title=\"Publiée d'abord sous le seuil « confirmé »\">*</span>":"");
     const by=kinds(i.by).map(n=>`<span class="tag">${esc(n)}</span>`).join("")+(i.actors||[]).map(n=>`<span class="tag plain">${esc(n)}</span>`).join("");
     const ag=(i.against||[]).map(n=>`<span class="tag against">${esc(n)}</span>`).join("");
-    return `<article class="item ${cls}"><span class="meta">${esc(i.t)} UTC · ${esc(i.ev)}</span><span class="claim">${esc(i.claim)}</span><span class="conf"><b>${s}<small>/100</small></b><span class="pill">${label}</span></span><div class="body"><div class="by"><span class="l">Portée par</span>${by}</div>${ag?`<div class="by"><span class="l">Contestée par</span>${ag}</div>`:""}<p class="why">${esc(i.why)}</p>${up?`<p class="upnote">* Publiée d'abord comme « ${status(i.first.s)[0].toLowerCase()} » (${i.first.s}/100), confirmée le ${esc(i.first.at)} UTC.</p>`:""}</div></article>`;
+    return `<article class="item ${cls}"><span class="meta">${esc(i.t)} UTC · ${esc(i.ev)}</span><span class="claim">${esc(i.claim)}</span><span class="conf"><b>${s}<small>/100</small></b><span class="pill">${label}</span></span><div class="body"><div class="by"><span class="l">Portée par</span>${by}</div>${ag?`<div class="by"><span class="l">Contestée par</span>${ag}</div>`:""}<p class="why">${esc(i.why)}</p>${den?`<p class="upnote">Info démentie le ${esc(i.denied.at)} UTC${i.denied.by?" : "+esc(i.denied.by):""}. Elle était publiée comme « ${status(s0)[0].toLowerCase()} » (${s0}/100).</p>`:""}${up?`<p class="upnote">* Publiée d'abord comme « ${status(i.first.s)[0].toLowerCase()} » (${i.first.s}/100), confirmée le ${esc(i.first.at)} UTC.</p>`:""}</div></article>`;
   }).join("");
 }
 renderFilters();renderFeed();
