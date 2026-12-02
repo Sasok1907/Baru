@@ -68,7 +68,7 @@ section{display:flex;flex-direction:column;gap:14px}
 .tag.plain{background:var(--track);color:var(--muted)}
 .tag.against{background:transparent;border:1px solid var(--bad);color:var(--bad)}
 .why{max-width:70ch}
-.s-good{--st:var(--good)} .s-prob{--st:var(--accent)} .s-warn{--st:var(--warn)} .s-bad{--st:var(--bad)}
+.s-good{--st:var(--good)} .s-prob{--st:var(--accent)} .s-warn{--st:var(--warn)} .s-bad{--st:var(--bad)} .s-none{--st:var(--muted)}
 .scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
 table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
 th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
@@ -260,6 +260,8 @@ function conf(i){
   return Math.round(Math.max(5,Math.min(95,s)));
 }
 const status=s=>s>=85?["Confirmé","s-good"]:s>=60?["Probable","s-prob"]:s>=40?["À confirmer","s-warn"]:["Peu fiable","s-bad"];
+const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+function ageH(t){const m=/^(\d+)\s+(\S+)\s+(\d+):(\d+)/.exec(t);if(!m)return 0;const mo=MOIS.indexOf(m[2]);if(mo<0)return 0;const now=new Date();let y=now.getUTCFullYear();let d=Date.UTC(y,mo,+m[1],+m[3],+m[4]);if(d>now.getTime()+864e5)d=Date.UTC(y-1,mo,+m[1],+m[3],+m[4]);return (now.getTime()-d)/36e5}
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const PL={[A]:"agences",[J]:"journalistes à sources",[C]:"analystes",[R]:"relais"};
 function kinds(by){const c={};by.forEach(b=>c[b[0]]=(c[b[0]]||0)+1);return Object.entries(c).map(([k,n])=>n>1?n+" "+PL[k]:"1 "+k.toLowerCase())}
@@ -272,7 +274,7 @@ function renderFilters(){
 }
 function renderFeed(){
   document.getElementById("feed").innerHTML=FEED.filter(i=>terrain==="tous"||i.terrain===terrain).map(i=>{
-    const s=conf(i),[lab0,cls]=status(s),up=i.first&&s>=85,label=lab0+(up?"<span class=\"aster\" title=\"Publiée d'abord sous le seuil « confirmé »\">*</span>":"");
+    const s=conf(i),st0=status(s),stale=st0[0]==="À confirmer"&&ageH(i.t)>72,lab0=stale?"Info sans confirmation":st0[0],cls=stale?"s-none":st0[1],up=i.first&&s>=85,label=lab0+(up?"<span class=\"aster\" title=\"Publiée d'abord sous le seuil « confirmé »\">*</span>":"");
     const by=kinds(i.by).map(n=>`<span class="tag">${esc(n)}</span>`).join("")+(i.actors||[]).map(n=>`<span class="tag plain">${esc(n)}</span>`).join("");
     const ag=(i.against||[]).map(n=>`<span class="tag against">${esc(n)}</span>`).join("");
     return `<article class="item ${cls}"><span class="meta">${esc(i.t)} UTC · ${esc(i.ev)}</span><span class="claim">${esc(i.claim)}</span><span class="conf"><b>${s}<small>/100</small></b><span class="pill">${label}</span></span><div class="body"><div class="by"><span class="l">Portée par</span>${by}</div>${ag?`<div class="by"><span class="l">Contestée par</span>${ag}</div>`:""}<p class="why">${esc(i.why)}</p>${up?`<p class="upnote">* Publiée d'abord comme « ${status(i.first.s)[0].toLowerCase()} » (${i.first.s}/100), confirmée le ${esc(i.first.at)} UTC.</p>`:""}</div></article>`;
