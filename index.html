@@ -94,7 +94,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., puis du 29 nov. 2026</small></div>
+    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et du 2 déc. 2026</small></div>
     <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
     <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
   </header>
@@ -131,6 +131,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"2 déc. 15:27",terrain:"militaire",ev:"Pologne · Baltique",claim:"La Pologne annonce avoir intercepté un second avion de reconnaissance russe Il-20 en deux jours, à environ 40 km au nord de ses côtes ; deux chasseurs polonais ont décollé",by:[[C,3.5]],actors:["Forces armées polonaises"],
+  why:"L'information reprend un communiqué de l'armée polonaise, relayé par un compte d'analyse. Ces interceptions d'Il-20 au-dessus de la Baltique sont régulières : ces appareils volent en général sans plan de vol déposé et transpondeur coupé, mais en espace aérien international. Rien n'indique ici de violation de l'espace aérien polonais. Pas de réaction russe relevée."},
+ {t:"2 déc. 14:59",terrain:"militaire",ev:"Estonie · Défense",claim:"L'Estonie annonce un exercice surprise dès demain : des réservistes de la batterie de défense antiaérienne à courte portée de sa division et d'autres unités sont rappelés",by:[[C,3.5]],actors:["Forces de défense estoniennes"],
+  why:"L'annonce vient des forces estoniennes elles-mêmes, rapportée par un compte d'analyse. Le pays organise régulièrement ces exercices de rappel de réservistes (série « Okas »), généralement présentés comme d'entraînement, sans menace immédiate. Le moment compte pourtant : il intervient après la fermeture de la frontière avec la Russie décidée en novembre. Le détail des unités et la durée restent à confirmer."},
+ {t:"2 déc. 13:18",terrain:"militaire",ev:"France · Paris",claim:"Deux ressortissants russes se faisant passer pour des touristes auraient été arrêtés à Paris après avoir fait voler un drone au-dessus de l'hôtel des Invalides, siège de l'état-major",by:[[C,3.5]],relayOnly:true,actors:[],
+  why:"Le fait est rapporté d'après un média français, sans communiqué du parquet ni du ministère de l'Intérieur à ce stade, et je n'en trouve pas de confirmation indépendante. Les détails (identité, motif, suites judiciaires) manquent. Il s'inscrit dans une série d'affaires d'espionnage et d'ingérence attribuées à la Russie en France ces derniers mois, mais cette arrestation précise reste à confirmer."},
  {t:"29 nov. 20:54",terrain:"militaire",ev:"Estonie · Narva",claim:"À Narva, côté estonien, des horloges d'ordinateurs auraient été avancées à l'heure de Moscou, deux jours avant la fermeture annoncée de la frontière avec la Russie",by:[[R,3.5]],relayOnly:true,actors:["Estonie","Russie"],
   why:"Information rapportée par un relais qui cite un autre message, sans image ni témoin identifié. Le contexte est réel : l'Estonie a annoncé mi-novembre la fermeture de sa frontière après une tentative de sabotage qu'elle attribue au renseignement militaire russe, ce que Moscou rejette. L'incident lui-même n'est confirmé ni par les autorités estoniennes ni par un média. À suivre."},
  {t:"29 nov. 19:51",terrain:"diplomatique",ev:"Israël · Gaza",claim:"Le cabinet de sécurité israélien autorise un premier déploiement pilote de la Force internationale de stabilisation à Gaza, avec pour seule mission le désarmement du Hamas selon un responsable israélien",by:[[J,4.3]],actors:["Cabinet de sécurité israélien","Un responsable israélien"],
