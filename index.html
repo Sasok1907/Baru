@@ -155,6 +155,10 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"3 déc. 20:01",terrain:"militaire",ev:"Golfe · Ormuz, tirs de missiles",claim:"Les Gardiens de la révolution tireraient par intermittence depuis quelques heures des missiles de croisière antinavires vers le détroit d'Ormuz et auraient aussi tenté d'abattre des drones américains près de l'île de Qeshm.",by:[[C,3.5]],k:"fait",r:"golfe",actors:[],
+  why:"Un analyste rapporte ces tirs ; un autre compte avait signalé des départs de missiles depuis Jask à 18 h 38 UTC. Ni les cibles ni les dégâts ne sont établis par ces éléments, et les tentatives contre des drones ne sont évoquées qu'au conditionnel. Aucune annonce officielle n'est citée. Aucune reprise dans la presse retrouvée à 22 h 13 UTC."},
+ {t:"3 déc. 19:52",terrain:"militaire",ev:"Ukraine · Vychhorod, centre de données",claim:"Des drones à réaction russes de type Geran-4 ou 5 auraient frappé un centre de données d'un opérateur télécom à Vychhorod, dans la région de Kyiv.",by:[[C,3.5],[R,2.0]],multi:true,k:"fait",r:"ukraine",actors:[],
+  why:"Un analyste et un relais rapportent la frappe, et des images présentées comme celles des suites circulent ; nous ne les avons pas authentifiées. Selon des habitants cités par le relais, environ cinq drones auraient visé le site en deux jours. Aucun bilan ni étendue des dégâts n'est établi. Aucune reprise dans la presse retrouvée à 22 h 13 UTC."},
  {t:"3 déc. 17:18",terrain:"diplomatique",ev:"Iran · Syrie",claim:"Le ministre iranien des Affaires étrangères, Abbas Araghchi, affirme que les dettes de la Syrie envers l'Iran, pétrole compris, restent dues tant qu'elles ne sont pas payées, et rejette l'argument d'une « dette odieuse » opposé par Damas.",by:[[R,2.5],[C,3],[A,4]],multi:true,k:"officielle",r:"levant",actors:[],
   why:"Relayée par un relais et un analyste, puis reprise par la presse, qui rapporte le message du ministre publié ce jeudi. La presse l'avait déjà publiée quand Barû a sorti la fiche. Il répond au ministre syrien des Finances, dont le refus de rembourser avait déjà été publié par la presse. Seule la position iranienne est établie ici : le montant des sommes dues et leur sort juridique ne le sont pas."},
  {t:"3 déc. 18:58",terrain:"militaire",ev:"Yémen · Hajjah, lanceur visé",claim:"Les forces conjointes saoudiennes affirmeraient avoir détruit à Hajjah, au Yémen, le lanceur du missile balistique utilisé contre la région d'Asir et ayant tué des responsables de la marine syrienne.",by:[[C,3]],partyOnly:true,k:"officielle",r:"golfe",actors:["Forces conjointes saoudiennes"],
@@ -374,7 +378,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-03T20:11Z", "suivies": 26, "confirmees": 18, "dementies": 0, "sans_suite": 0, "en_attente": 8, "taux_confirmation": 100, "avance_mediane_min": null, "avance_mesures": 0, "echantillon_reduit": true};
+const BILAN={"mis_a_jour": "2026-12-03T22:13Z", "suivies": 28, "confirmees": 18, "dementies": 0, "sans_suite": 0, "en_attente": 10, "taux_confirmation": 100, "avance_mediane_min": null, "avance_mesures": 0, "echantillon_reduit": true};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
