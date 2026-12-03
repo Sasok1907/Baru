@@ -5,6 +5,9 @@ Usage :
   python3 tools/baru_add.py nouvelles.json              # simulation : affiche les notes, n'écrit rien
   python3 tools/baru_add.py nouvelles.json --write      # écrit dans index.html
   Options : --range "texte de dates"  --private-names chemin/vers/fichier_prive.txt
+  Mode rafale : "live":true dans une entrée la marque « en cours » ;
+    --maj             remplace la fiche « en cours » du même ev (elle remonte en tête) au lieu de la traiter en doublon
+    --clore "ev1|ev2" retire la marque « en cours » des fiches dont l'ev est cité
 
 nouvelles.json : liste d'entrées, la plus récente en premier. Une entrée :
   {"t":"29 nov. 20:54","terrain":"militaire","ev":"Estonie · Narva","claim":"...","by":[["R",3.5]],
@@ -37,7 +40,7 @@ def guess_region(ev, claim=""):
                 return rid
     return "monde"
 
-FLAGS = ["multi", "relayOnly", "contested", "partyOnly"]
+FLAGS = ["multi", "relayOnly", "contested", "partyOnly", "live"]
 HTML = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "index.html")
 
 
@@ -75,6 +78,11 @@ def to_js(e):
     return " {" + ",".join(parts) + ",\n  why:" + js_str(e["why"]) + "},\n"
 
 
+def entree_rx(ev):
+    """Repère une entrée « en cours » (live:true) du FEED par son champ ev, sur deux lignes : l'entrée et son why."""
+    return re.compile(r'\n? *\{t:"[^"\n]*",terrain:"[^"\n]*",ev:' + re.escape(js_str(ev)) + r',[^\n]*live:true[^\n]*\n *why:"(?:[^"\\]|\\.)*"\},\n')
+
+
 def check(e):
     for k in ("t", "terrain", "ev", "claim", "why", "by"):
         if k not in e: sys.exit(f"Entrée incomplète, champ manquant : {k}")
@@ -93,8 +101,21 @@ def main():
     entries = json.load(open(a[0], encoding="utf-8"))
     html = open(HTML, encoding="utf-8").read()
     new = []
+    if opt("--clore"):
+        for ev in opt("--clore").split("|"):
+            rx = re.compile(r'(\{t:"[^"\n]*",terrain:"[^"\n]*",ev:' + re.escape(js_str(ev)) + r',[^\n]*?),live:true')
+            html, n = rx.subn(r"\1", html)
+            print(f"clôture « {ev} » : {n} fiche(s)")
+        if not entries:
+            out = html
+            if write:
+                open(HTML, "w", encoding="utf-8").write(out); print("Clôture écrite.")
+            return
     for e in entries:
         check(e)
+        if "--maj" in a and e.get("live"):
+            html, n = entree_rx(e["ev"]).subn("\n", html, count=1)
+            if n: print(f'(mise à jour de la fiche en cours) {e["ev"]}')
         dup = (e["claim"] in html) or (f'{js_str(e["t"])}' in html and e["ev"] in html and e["claim"][:40] in html)
         s = score(e)
         print(f'{"(déjà publiée) " if dup else ""}{s:>3}/100 {status(s):<12} {e["t"]} · {e["ev"]}')
