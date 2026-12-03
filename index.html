@@ -155,8 +155,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
- {t:"3 déc. 17:18",terrain:"diplomatique",ev:"Iran · Syrie",claim:"Le ministre iranien des Affaires étrangères, Abbas Araghchi, affirme que les dettes de la Syrie envers l'Iran, pétrole compris, restent dues tant qu'elles ne sont pas payées, et rejette l'argument d'une « dette odieuse » opposé par Damas.",by:[[R,2.5],[C,3],[A,4]],multi:true,first:{s:70,at:"3 déc. 19:51"},k:"officielle",r:"levant",actors:[],
-  why:"Rapportée d'abord par un relais et un analyste (70/100), puis confirmée par la presse, qui reprend le message du ministre publié ce jeudi. Il répond au ministre syrien des Finances, dont le refus de rembourser avait déjà été publié par la presse. Seule la position iranienne est établie ici : le montant des sommes dues et leur sort juridique ne le sont pas."},
+ {t:"3 déc. 17:18",terrain:"diplomatique",ev:"Iran · Syrie",claim:"Le ministre iranien des Affaires étrangères, Abbas Araghchi, affirme que les dettes de la Syrie envers l'Iran, pétrole compris, restent dues tant qu'elles ne sont pas payées, et rejette l'argument d'une « dette odieuse » opposé par Damas.",by:[[R,2.5],[C,3],[A,4]],multi:true,k:"officielle",r:"levant",actors:[],
+  why:"Relayée par un relais et un analyste, puis reprise par la presse, qui rapporte le message du ministre publié ce jeudi. La presse l'avait déjà publiée quand Barû a sorti la fiche. Il répond au ministre syrien des Finances, dont le refus de rembourser avait déjà été publié par la presse. Seule la position iranienne est établie ici : le montant des sommes dues et leur sort juridique ne le sont pas."},
  {t:"3 déc. 18:58",terrain:"militaire",ev:"Yémen · Hajjah, lanceur visé",claim:"Les forces conjointes saoudiennes affirmeraient avoir détruit à Hajjah, au Yémen, le lanceur du missile balistique utilisé contre la région d'Asir et ayant tué des responsables de la marine syrienne.",by:[[C,3]],partyOnly:true,k:"officielle",r:"golfe",actors:["Forces conjointes saoudiennes"],
   why:"Un seul analyste rapporte cette annonce, avec des images que nous n'avons pas vérifiées. Le communiqué saoudien sur un lanceur détruit à Hajjah retrouvé dans la presse date de la veille et concerne une tentative d'attaque contre Jazan, sans mention d'officiers syriens. Le lien avec leur mort n'est pas établi. Aucune reprise de cette version dans la presse retrouvée à 19 h 51 UTC."},
  {t:"3 déc. 17:15",terrain:"militaire",ev:"Arabie saoudite · Cause de la mort d'officiers syriens",claim:"Des responsables de la marine syrienne auraient été tués par un missile houthi en Arabie saoudite : les Houthis revendiquent l'attaque et les forces saoudiennes évoqueraient à leur tour une frappe, alors que la première version officielle parlait d'un accident lors d'un exercice.",by:[[J,3],[R,2],[R,2],[C,3.5],[C,3]],multi:true,contested:true,k:"fait",r:"golfe",actors:["Ministère syrien de la Défense", "Houthis", "Forces conjointes saoudiennes"],
@@ -374,7 +374,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-03T19:51Z", "suivies": 26, "confirmees": 18, "dementies": 0, "sans_suite": 0, "en_attente": 8, "taux_confirmation": 100, "avance_mediane_min": 56, "avance_mesures": 1, "echantillon_reduit": true};
+const BILAN={"mis_a_jour": "2026-12-03T20:11Z", "suivies": 26, "confirmees": 18, "dementies": 0, "sans_suite": 0, "en_attente": 8, "taux_confirmation": 100, "avance_mediane_min": null, "avance_mesures": 0, "echantillon_reduit": true};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
