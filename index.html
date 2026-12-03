@@ -96,6 +96,14 @@ td.num{font-family:var(--mono);white-space:nowrap}
 .crit .bar{width:100%}
 footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;max-width:70ch}
 @media (max-width:480px){h1{font-size:32px}.item .claim{font-size:16px}.conf{min-width:84px}.conf b{font-size:22px}}
+
+.bilan{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.bilan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 20px;margin:0}
+.bilan-grid div{display:flex;flex-direction:column;gap:2px}
+.bilan-grid dt{order:2;font-size:13px;color:var(--muted)}
+.bilan-grid dd{order:1;margin:0;font-family:var(--display);font-size:30px;font-weight:600;line-height:1.1}
+.bilan-grid .na{font-size:22px;color:var(--muted)}
+.bilan .note{font-size:13px;color:var(--muted);max-width:75ch}
 </style>
 </head>
 <body>
@@ -105,6 +113,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
     <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
     <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
   </header>
+
+  <section id="bilan" class="bilan" aria-labelledby="bilan-t">
+    <h2 id="bilan-t">Bilan de fiabilité</h2>
+    <dl class="bilan-grid" id="bilan-grid"></dl>
+    <p class="note" id="bilan-note"></p>
+  </section>
 
   <section id="fil">
     <div class="sec-head">
@@ -338,6 +352,15 @@ function renderFeed(){
   }).join("");
 }
 renderFilters();renderFeed();
+
+const BILAN={"mis_a_jour": "2026-12-03T13:28Z", "suivies": 17, "confirmees": 3, "dementies": 0, "sans_suite": 0, "en_attente": 14, "taux_confirmation": 100, "avance_mediane_min": null, "avance_mesures": 0, "echantillon_reduit": true};
+(function(){
+  const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
+  const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
+  const cell=(v,l)=>'<div><dd'+(v==null?' class="na"':'')+'>'+(v==null?'à mesurer':v)+'</dd><dt>'+l+'</dt></div>';
+  g.innerHTML=cell(BILAN.suivies,'infos suivies')+cell(BILAN.confirmees,'confirmées par la presse')+cell(BILAN.dementies,'démenties')+cell(BILAN.en_attente,'en attente')+cell(dur(BILAN.avance_mediane_min),'avance médiane sur la presse');
+  n.textContent='Chaque info publiée est suivie jusqu\u2019à sa confirmation, son démenti ou l\u2019absence de suite après 72 h. '+(BILAN.echantillon_reduit?'Échantillon réduit : le suivi a commencé le 3 décembre, ces chiffres ne sont pas encore significatifs. ':'')+'L\u2019avance est un minimum : elle dépend des reprises que nous retrouvons. Mise à jour le '+BILAN.mis_a_jour.slice(8,10)+'/'+BILAN.mis_a_jour.slice(5,7)+' à '+BILAN.mis_a_jour.slice(11,16)+' UTC.';
+})();
 </script>
 </body>
 </html>
