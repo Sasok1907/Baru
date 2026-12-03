@@ -8,7 +8,7 @@ Usage :
 
 nouvelles.json : liste d'entrées, la plus récente en premier. Une entrée :
   {"t":"29 nov. 20:54","terrain":"militaire","ev":"Estonie · Narva","claim":"...","by":[["R",3.5]],
-   "relayOnly":true,"type":"photo|officielle|fait|analyse","actors":["..."],"against":[["A",4]],"why":"..."}
+   "relayOnly":true,"first":{"s":80,"at":"3 déc. 12:41"},"denied":{"at":"…","by":"…"},"type":"photo|officielle|fait|analyse","region":"ukraine|golfe|levant|afrique|asie|europe|monde (facultatif, sinon deviné)","actors":["..."],"against":[["A",4]],"why":"..."}
 Types de sources : A=Agence, J=Journaliste à sources, C=Analyste, R=Relais. Jamais de noms de comptes.
 Le fichier --private-names (hors dépôt) contient un nom de source par ligne : si l'un d'eux
 apparaît dans index.html, le script refuse d'écrire.
@@ -16,6 +16,27 @@ apparaît dans index.html, le script refuse d'écrire.
 import json, re, subprocess, sys, tempfile, os
 
 TYPES = {"A", "J", "C", "R"}
+
+# Lieux : on cherche d'abord dans le champ « ev », dans cet ordre de priorité (le plus précis d'abord).
+REGIONS = [
+    ("afrique", ["libye", "sahel", "mali", "niger", "burkina", "soudan", "algérie", "maroc", "tunisie", "égypte", "éthiopie", "somalie", "tchad"]),
+    ("monde", ["chine"]),
+    ("asie", ["afghanistan", "kunar"]),
+    ("levant", ["gaza", "israël", "liban", "syrie", "beyrouth", "palestin", "cisjordanie", "jabaliya", "khan younès", "irak"]),
+    ("golfe", ["iran", "ormuz", "golfe", "koweït", "bahreïn", "émirats", "riyad", "arabie", "yémen", "qatar", "sirik", "qeshm", "bab el", "taëz", "turquie", "oman"]),
+    ("europe", ["estonie", "pologne", "france", "paris", "baltique", "roumanie", "mer noire", "narva", "allemagne", "otan", "lituanie", "lettonie", "finlande"]),
+    ("ukraine", ["ukraine", "kyiv", "kiev", "odessa", "russie", "belgorod", "samara", "lipetsk", "taganrog", "volgograd", "rostov", "crimée", "donbass"]),
+]
+
+
+def guess_region(ev, claim=""):
+    """Propose un lieu (à relire) d'après l'événement, puis d'après le texte."""
+    for text in (ev.lower(), claim.lower()):
+        for rid, words in REGIONS:
+            if any(w in text for w in words):
+                return rid
+    return "monde"
+
 FLAGS = ["multi", "relayOnly", "contested", "partyOnly"]
 HTML = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "index.html")
 
@@ -41,8 +62,13 @@ def to_js(e):
     parts = [f't:{js_str(e["t"])}', f'terrain:{js_str(e["terrain"])}', f'ev:{js_str(e["ev"])}', f'claim:{js_str(e["claim"])}',
              "by:[" + ",".join(f"[{b[0]},{b[1]}]" for b in e["by"]) + "]"]
     parts += [f"{f}:true" for f in FLAGS if e.get(f)]
+    if e.get("first"):
+        parts.append("first:{s:%d,at:%s}" % (e["first"]["s"], js_str(e["first"]["at"])))
+    if e.get("denied"):
+        parts.append("denied:{at:%s,by:%s}" % (js_str(e["denied"]["at"]), js_str(e["denied"].get("by", ""))))
     if e.get("type"):
         parts.append("k:" + js_str(e["type"]))
+    parts.append("r:" + js_str(e.get("region") or guess_region(e["ev"], e["claim"])))
     parts.append("actors:" + js_str(e.get("actors", [])))
     if e.get("against"):
         parts.append("against:[" + ",".join(f"[{b[0]},{b[1]}]" for b in e["against"]) + "]")
