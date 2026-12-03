@@ -158,8 +158,8 @@ const FEED=[
   why:"Annonce attribuée à un ministère, reprise par deux comptes de types différents. Pas encore recoupée dans la presse. Aucune reprise dans la presse retrouvée à 12 h 45 UTC."},
  {t:"3 déc. 11:13",terrain:"diplomatique",ev:"France · Reconnaissance de la Palestine",claim:"Marine Le Pen, candidate du Rassemblement national à la présidentielle de 2027, affirme que, présidente, elle dénoncerait la reconnaissance de l'État de Palestine officialisée par Emmanuel Macron en 2025, tout en se disant favorable à deux États et à une reconnaissance quand la Palestine ne sera plus dominée par le Hamas.",by:[[C,3.5],[A,4]],multi:true,first:{s:80,at:"3 déc. 12:41"},k:"officielle",r:"europe",actors:[],
   why:"Rapportée d'abord par deux analystes (80/100), puis confirmée par un grand quotidien français, qui reprend ses propos de ce jeudi 3 décembre, conditions sur le Hamas comprises."},
- {t:"3 déc. 10:58",terrain:"militaire",ev:"Arabie saoudite · Syrie",claim:"Plusieurs officiers syriens auraient été tués et d'autres blessés dans un accident sur une base navale en Arabie saoudite, lors d'un exercice auquel assistait une délégation syrienne officielle.",by:[[C,3],[C,3]],multi:true,k:"fait",r:"golfe",actors:[],
-  why:"Deux analystes rapportent la même information et citent le ministère syrien de la Défense, sans détail ni bilan chiffré. Pas de confirmation indépendante pour l'instant. Aucune reprise dans la presse retrouvée à 12 h 45 UTC."},
+ {t:"3 déc. 10:58",terrain:"militaire",ev:"Arabie saoudite · Syrie",claim:"Le ministère syrien de la Défense annonce la mort et la blessure d'un nombre d'officiers syriens, venus suivre des entraînements prévus par les accords entre les deux pays, à la suite d'une « erreur » sur une base navale saoudienne ce matin.",by:[[C,3],[C,3],[J,4]],multi:true,first:{s:70,at:"3 déc. 14:33"},k:"officielle",r:"golfe",actors:[],
+  why:"Rapportée d'abord par deux analystes (70/100), puis relayée par un journaliste spécialiste qui cite le communiqué du ministère syrien de la Défense. Le bilan n'est pas chiffré et la nature de l'« erreur » n'est pas précisée ; aucune réaction saoudienne retrouvée."},
  {t:"3 déc. 10:23",terrain:"militaire",ev:"Ukraine · Jytomyr",claim:"Un officier d'un institut militaire de Jytomyr, spécialisé dans les transmissions, la guerre électronique et les drones, a été tué dans l'explosion de sa voiture.",by:[[R,2.5],[R,2]],multi:true,relayOnly:true,k:"fait",r:"ukraine",actors:[],
   why:"Seuls deux relais pro-russes rapportent l'information, sans source officielle ni image. À prendre avec prudence : ces comptes ont intérêt à mettre en avant ce type d'événement. Aucune reprise dans la presse retrouvée à 12 h 45 UTC."},
  {t:"3 déc. 10:10",terrain:"militaire",ev:"Israël · Iran",claim:"Le ministre israélien de la Défense, Israël Katz, affirme que l'Iran est en train de développer des armes chimiques, tout en reconnaissant qu'il n'aurait pas encore la capacité de les utiliser contre Israël ; il promet de l'en empêcher.",by:[[C,3.5],[A,4]],multi:true,k:"officielle",r:"levant",actors:[],
@@ -353,7 +353,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-03T13:28Z", "suivies": 17, "confirmees": 3, "dementies": 0, "sans_suite": 0, "en_attente": 14, "taux_confirmation": 100, "avance_mediane_min": null, "avance_mesures": 0, "echantillon_reduit": true};
+const BILAN={"mis_a_jour": "2026-12-03T14:33Z", "suivies": 17, "confirmees": 4, "dementies": 0, "sans_suite": 0, "en_attente": 13, "taux_confirmation": 100, "avance_mediane_min": null, "avance_mesures": 0, "echantillon_reduit": true};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
