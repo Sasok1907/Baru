@@ -189,6 +189,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"5 déc. 18:25",terrain:"militaire",ev:"Liban · Armée",claim:"Des images montreraient des soldats de l'armée libanaise installant un portrait du secrétaire général du Hezbollah, Naïm Qassem, en pleine mobilisation du mouvement contre le gouvernement.",by:[[R,2.5],[R,2.5]],multi:true,relayOnly:true,k:"fait",r:"levant",actors:[],
+  why:"Deux relais diffusent la scène ; nous n'avons pu vérifier ni le lieu ni la date des images. Un post ultérieur d'un relais décrit des soldats remettant en place un portrait tombé : le geste ne suffit donc pas à établir un soutien au Hezbollah. L'idée, avancée par un relais, que de nombreux militaires se rangeraient avec le mouvement n'est étayée par aucun élément. Aucune reprise dans la presse retrouvée à 20 h 14 UTC."},
  {t:"5 déc. 14:24",terrain:"militaire",ev:"Golfe · Iran",claim:"Le ministre iranien des Affaires étrangères, Abbas Araghchi, assure que l'Iran ne frappe pas le Koweït ni Bahreïn mais des bases américaines du voisinage, et concède que, dans une guerre ouverte, un projectile peut parfois échapper au contrôle.",by:[[R,2.5],[C,3.0],[A,4]],multi:true,k:"officielle",r:"golfe",actors:[],
   why:"Deux comptes rapportent ces propos tenus par le ministre ce samedi au forum de Doha. La presse l'avait déjà reprise quand Barû a publié la fiche : elle cite le ministre affirmant que l'Iran n'attaque ni le Koweït ni Bahreïn, mais des bases américaines. Nous n'avons pas retrouvé dans les pages lues la remarque sur un projectile échappant au contrôle. La confirmation porte sur la position iranienne : elle n'établit pas quelles cibles ont été touchées au Koweït ou à Bahreïn."},
  {t:"5 déc. 15:49",terrain:"militaire",ev:"Ukraine · Pologne, réseau de sabotage",claim:"Les services de sécurité ukrainiens et polonais annoncent la découverte d'un réseau de sabotage qu'ils lient au renseignement russe et soupçonnent de préparer des attentats en Ukraine et dans l'Union européenne ; le service ukrainien dit avoir identifié 42 membres.",by:[[C,3.0],[A,4]],multi:true,k:"officielle",r:"ukraine",actors:[],
@@ -442,7 +444,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-05T19:45Z", "suivies": 43, "confirmees": 26, "dementies": 0, "sans_suite": 0, "en_attente": 17, "taux_confirmation": 100, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-05T20:14Z", "suivies": 44, "confirmees": 26, "dementies": 0, "sans_suite": 0, "en_attente": 18, "taux_confirmation": 100, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
