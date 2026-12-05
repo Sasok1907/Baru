@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Barû · version d'essai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1318;--sf:#161d25;--ink:#e8ecf0;--mu:#9aa6b2;--ln:#27313c;--good:#5fd39a;--prob:#86aeff;--warn:#f0a24a;--bad:#ff7a70;--grey:#8e99a5;
+--ui:"Barlow",system-ui,sans-serif;--hf:"Barlow Condensed","Barlow",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 56px;display:flex;flex-direction:column;gap:28px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--good);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo span{font:700 44px/1 var(--hf)}
+.maj{font-size:14px;color:var(--mu)}
+h1{margin:0;font:700 64px/1 var(--hf)}
+h2{margin:0;font:700 26px/1 var(--hf)}
+header{display:flex;flex-direction:column;gap:20px}
+.strip{display:flex;gap:8px;flex-wrap:wrap}
+.tile{text-decoration:none;display:flex;flex-direction:column;gap:6px;background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:12px 14px;min-width:96px}
+.tile .wd,.tile .mo{font-size:13px;font-weight:500;color:var(--mu)}
+.tile .n{font:700 38px/1 var(--hf);color:var(--ink)}
+.tile.sel{background:var(--ink);border-color:var(--ink)}
+.tile.sel .wd,.tile.sel .mo{color:var(--bg)}.tile.sel .n{color:var(--bg)}
+.bar{display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px;width:100%}
+.bar i{display:block}
+.arch{border:1px dashed var(--mu);border-radius:6px;padding:12px 18px;text-decoration:none;font-size:14px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.arch small{color:var(--mu);font-size:13px}
+.legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;font-weight:500}
+.legend span{display:flex;align-items:center;gap:7px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--c)}
+.slot{display:flex;flex-direction:column;gap:10px}
+.slot-h{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--ln);padding-bottom:6px}
+.slot-h small{font-size:13px;color:var(--mu)}
+.fiche{background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--c);border-radius:6px;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.fiche .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.fiche .meta{font-size:13px;font-weight:500;color:var(--mu)}
+.st{font-size:13px;font-weight:600;color:var(--c);display:flex;align-items:center;gap:7px}
+.badge{font-size:12px;font-weight:500;color:var(--good);border:1px solid var(--good);border-radius:3px;padding:3px 6px;margin-right:8px}
+.live{font-size:12px;font-weight:600;color:var(--warn);margin-left:6px;animation:p 1.6s ease-in-out infinite}
+@keyframes p{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.live{animation:none}}
+.claim{margin:0;font-size:19px;font-weight:500;line-height:1.3;text-wrap:balance}
+.why{margin:0;font-size:14px;color:var(--mu);max-width:68ch}
+details summary{cursor:pointer;font-size:13px;color:var(--mu)}
+details p{margin:6px 0 0;font-size:14px;color:var(--mu);max-width:68ch}
+.fiche.den .claim{text-decoration:line-through;text-decoration-thickness:1px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grid .tile .n{font-size:44px}
+.empty{color:var(--mu)}
+footer{font-size:13px;color:var(--mu);border-top:1px solid var(--ln);padding-top:14px;max-width:70ch}
+@media (max-width:560px){h1{font-size:46px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.claim{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="empty">Chargement des fiches…</p></div>
+<iframe id="src" src="index.html" title="source" hidden style="display:none"></iframe>
+<script>
+(function(){
+"use strict";
+var MOIS={"janv.":0,"févr.":1,"mars":2,"avr.":3,"mai":4,"juin":5,"juil.":6,"août":7,"sept.":8,"oct.":9,"nov.":10,"déc.":11};
+var MN=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+var MS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+var JN=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+var JS=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
+var ST={"Confirmé":"var(--good)","Probable":"var(--prob)","À confirmer":"var(--warn)","Peu fiable":"var(--bad)","Démenti":"var(--bad)","Info sans confirmation":"var(--grey)"};
+var ORDER=["Confirmé","Probable","À confirmer","Peu fiable","Démenti","Info sans confirmation"];
+var fmt=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+function parisParts(d){var o={};fmt.formatToParts(d).forEach(function(p){o[p.type]=p.value});return {y:+o.year,m:+o.month-1,d:+o.day,h:+o.hour,mi:+o.minute}}
+function key(p){return p.y+"-"+String(p.m+1).padStart(2,"0")+"-"+String(p.d).padStart(2,"0")}
+function h(tag,attrs,kids){var e=document.createElement(tag);for(var k in (attrs||{})){if(k==="text")e.textContent=attrs[k];else if(k==="style")e.setAttribute("style",attrs[k]);else e.setAttribute(k,attrs[k])}(kids||[]).forEach(function(c){if(c)e.appendChild(typeof c==="string"?document.createTextNode(c):c)});return e}
+function first(s){var m=/^(.+?[.!?])(\s|$)/.exec((s||"").trim());return m?m[1]:(s||"").trim()}
+var items=[];
+function read(doc){
+  var out=[];
+  doc.querySelectorAll("#feed .item").forEach(function(el){
+    var meta=(el.querySelector(".meta")||{}).textContent||"";
+    var m=/^(\d+)\s+(\S+)\s+(\d{1,2}):(\d{2})\s+UTC\s+·\s+(.*)$/.exec(meta.trim());
+    if(!m)return;
+    var mo=MOIS[m[2].toLowerCase()];if(mo==null)return;
+    var yr=2026;var utc=new Date(Date.UTC(yr,mo,+m[1],+m[3],+m[4]));
+    var p=parisParts(utc);
+    var pillEl=el.querySelector(".pill");var pill=pillEl?pillEl.textContent:"";
+    var star=pill.indexOf("*")>-1,live=/en cours/.test(pill);
+    var st=pill.replace(/\*/g,"").replace(/·\s*en cours/,"").trim();
+    if(/^Info démentie/.test(st))st="Démenti";
+    if(!ST[st])st="À confirmer";
+    out.push({p:p,ts:utc.getTime(),day:key(p),region:m[5],st:st,star:star&&st==="Confirmé",live:live,claim:(el.querySelector(".claim")||{}).textContent||"",why:(el.querySelector(".why")||{}).textContent||""});
+  });
+  out.sort(function(a,b){return b.ts-a.ts});return out;
+}
+function counts(list){var c={};list.forEach(function(i){c[i.st]=(c[i.st]||0)+1});return c}
+function bar(c){var b=h("span",{"class":"bar"});ORDER.forEach(function(k){if(c[k]){var s=h("i",{style:"flex:"+c[k]+";background:"+ST[k]});b.appendChild(s)}});return b}
+function byDay(){var d={},ks=[];items.forEach(function(i){if(!d[i.day]){d[i.day]=[];ks.push(i.day)}d[i.day].push(i)});return {map:d,keys:ks}}
+function dayInfo(k){var a=k.split("-");var dt=new Date(Date.UTC(+a[0],+a[1]-1,+a[2],12));return {n:+a[2],mo:+a[1]-1,wd:dt.getUTCDay()}}
+function tile(k,list,sel){var di=dayInfo(k);var c=counts(list);
+  return h("a",{"class":"tile"+(sel?" sel":""),href:"#j="+k,"aria-label":JN[di.wd]+" "+di.n+" "+MN[di.mo]+", "+list.length+" infos"},[h("span",{"class":"wd",text:JS[di.wd]}),h("span",{"class":"n",text:String(di.n)}),h("span",{"class":"mo",text:MS[di.mo]+" · "+list.length+" infos"}),bar(c)])}
+function fiche(i,withDate){
+  var c=ST[i.st];var t=(withDate?i.p.d+" "+MS[i.p.m]+" · ":"")+String(i.p.h).padStart(2,"0")+" h "+String(i.p.mi).padStart(2,"0")+" · "+i.region;
+  var st=h("span",{"class":"st",style:"--c:"+c},[h("i",{"class":"dot",style:"--c:"+c}),i.st]);
+  if(i.live)st.appendChild(h("span",{"class":"live",text:"· en cours"}));
+  var right=h("span",{style:"display:flex;align-items:center"},[i.star?h("span",{"class":"badge",text:"Publié avant la presse"}):null,st]);
+  var f=h("article",{"class":"fiche"+(i.st==="Démenti"?" den":""),style:"--c:"+c},[h("div",{"class":"row"},[h("span",{"class":"meta",text:t}),right]),h("p",{"class":"claim",text:i.claim})]);
+  var fs=first(i.why);if(fs)f.appendChild(h("p",{"class":"why",text:fs}));
+  if(i.why&&i.why.trim().length>fs.length+2)f.appendChild(h("details",{},[h("summary",{text:"Détail"}),h("p",{text:i.why})]));
+  return f;
+}
+var SLOTS=[[18,24,"Soir","18 h – 24 h"],[12,18,"Après-midi","12 h – 18 h"],[6,12,"Matin","6 h – 12 h"],[0,6,"Nuit","0 h – 6 h"]];
+function slotsFor(list,todayKey,dayKey){
+  var box=[];
+  SLOTS.forEach(function(s){var l=list.filter(function(i){return i.p.h>=s[0]&&i.p.h<s[1]});if(!l.length)return;
+    var lab=s[2];if(dayKey===todayKey)lab={"Soir":"Ce soir","Après-midi":"Cet après-midi","Matin":"Ce matin","Nuit":"Cette nuit"}[s[2]];else lab={"Soir":"Soir","Après-midi":"Après-midi","Matin":"Matin","Nuit":"Nuit"}[s[2]];
+    box.push(h("section",{"class":"slot"},[h("div",{"class":"slot-h"},[h("h2",{text:lab}),h("small",{text:s[3]})])].concat(l.map(function(i){return fiche(i,false)}))))});
+  return box;
+}
+function logo(){var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("width","40");s.setAttribute("height","40");s.setAttribute("viewBox","0 0 40 40");s.setAttribute("role","img");s.setAttribute("aria-label","Logo Barû");
+  var a=document.createElementNS(s.namespaceURI,"path");a.setAttribute("d","M7 21 L20 8 L33 21");a.setAttribute("fill","none");a.setAttribute("stroke","#5fd39a");a.setAttribute("stroke-width","4");a.setAttribute("stroke-linecap","square");
+  var b=document.createElementNS(s.namespaceURI,"path");b.setAttribute("d","M9 32 H31");b.setAttribute("stroke","#e8ecf0");b.setAttribute("stroke-width","4");b.setAttribute("stroke-linecap","square");
+  s.appendChild(a);s.appendChild(b);return h("a",{"class":"logo",href:"#"},[s,h("span",{text:"Barû"})])}
+function legend(){var l=h("div",{"class":"legend"});[["Confirmé","Confirmé"],["Probable","Probable"],["À confirmer","À confirmer"],["Peu fiable","Peu fiable"],["Info sans confirmation","Sans confirmation après 72 h"]].forEach(function(x){l.appendChild(h("span",{},[h("i",{"class":"dot",style:"--c:"+ST[x[0]]}),x[1]]))});return l}
+function render(){
+  var app=document.getElementById("app");app.textContent="";
+  var d=byDay();var nowKey=key(parisParts(new Date()));
+  var hash=location.hash;var arch=hash==="#archives";var sel=null;var m=/^#j=(\d{4}-\d{2}-\d{2})$/.exec(hash);if(m&&d.map[m[1]])sel=m[1];
+  if(!arch&&!sel)sel=d.keys[0];
+  var top=h("div",{"class":"top"},[logo(),h("span",{"class":"maj",text:"heures de Paris · version d’essai"})]);
+  var head=h("header",{},[top]);
+  if(arch){
+    head.appendChild(h("h1",{text:"Archives"}));
+    head.appendChild(h("p",{"class":"why",text:"Chaque jour garde ses fiches, rangées par tranche horaire. Les barres de couleur montrent la part de chaque statut."}));
+    var g=h("nav",{"class":"grid","aria-label":"Jours archivés"});d.keys.forEach(function(k){g.appendChild(tile(k,d.map[k],false))});
+    app.appendChild(head);app.appendChild(g);
+  }else{
+    var di=dayInfo(sel);
+    head.appendChild(h("h1",{text:JN[di.wd].charAt(0).toUpperCase()+JN[di.wd].slice(1)+" "+di.n+" "+MN[di.mo]}));
+    var strip=h("nav",{"class":"strip","aria-label":"Choisir un jour"});
+    d.keys.slice(0,4).forEach(function(k){strip.appendChild(tile(k,d.map[k],k===sel))});
+    strip.appendChild(h("a",{"class":"arch",href:"#archives"},["Archives",h("small",{text:"tous les jours"})]));
+    head.appendChild(strip);head.appendChild(legend());
+    app.appendChild(head);
+    slotsFor(d.map[sel],nowKey,sel).forEach(function(s){app.appendChild(s)});
+  }
+  app.appendChild(h("footer",{text:"Cette page ne montre que la journée choisie ; les jours précédents sont dans les archives. Chaque info porte un statut en couleur : le chiffre de calcul reste interne. Version d’essai : le site actuel reste en ligne."}));
+  window.scrollTo(0,0);
+}
+var fr=document.getElementById("src");
+function boot(){
+  try{var w=fr.contentWindow;try{w.eval('terrain="tous";renderFeed();')}catch(e){}
+    items=read(fr.contentDocument);
+  }catch(e){items=[]}
+  if(!items.length){document.getElementById("app").textContent="Impossible de lire les fiches pour l’instant.";return}
+  render();
+}
+fr.addEventListener("load",function(){setTimeout(boot,50)});
+window.addEventListener("hashchange",function(){if(items.length)render()});
+})();
+</script>
+</body>
+</html>
