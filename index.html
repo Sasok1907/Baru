@@ -112,7 +112,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et du 2 au 4 déc. 2026</small></div>
+    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2 au 5 déc. 2026</small></div>
     <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
     <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
   </header>
@@ -155,6 +155,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"5 déc. 00:06",terrain:"militaire",ev:"Golfe · F-16 américain, détroit d'Ormuz",claim:"Un F-16 américain est tombé près du détroit d'Ormuz ; le pilote a été récupéré vivant par un drone naval américain, et Donald Trump le dit en bonne forme. La cause n'est pas établie officiellement : des responsables américains cités par la presse penchent pour un tir de missile sol-air iranien.",by:[[C,3.5],[C,3],[R,2.5],[A,4]],multi:true,k:"fait",r:"golfe",actors:[],
+  why:"Un analyste, un autre analyste et plusieurs relais rapportent la perte de l'appareil, dont des vidéos présentées comme celles de la chute ; la presse américaine l'avait déjà reprise, avec la récupération du pilote par un drone naval. Le président américain a confirmé que le pilote était sauf, tout en disant qu'on ne savait pas encore si l'avion avait été touché ou s'il avait eu un problème. Un tir iranien reste donc à établir. Aucun communiqué iranien n'a été retrouvé à 02 h 40 UTC."},
  {t:"4 déc. 21:33",terrain:"militaire",ev:"Ukraine · Russie",claim:"Jusqu'à cinq bombardiers stratégiques russes Tu-160M auraient décollé de la base d'Oukraïnka, dans l'Extrême-Orient russe, en direction de l'ouest ; en cas de sortie de combat, leurs missiles de croisière pourraient atteindre l'espace aérien ukrainien tôt samedi matin.",by:[[R,2.5],[R,2.0]],multi:true,relayOnly:true,k:"fait",r:"ukraine",actors:[],
   why:"Deux relais rapportent ce décollage ; l'un précise le tenir de comptes ukrainiens de surveillance aérienne. Un analyste, non compté dans la note, signale ensuite le même vol et le début d'une attaque combinée de missiles et de drones visant surtout Kyiv. Aucune image ni communiqué officiel à ce stade, et un décollage ne signifie pas à lui seul que des missiles seront tirés. Aucune reprise dans la presse retrouvée à 22 h 16 UTC."},
  {t:"4 déc. 18:10",terrain:"militaire",ev:"Golfe · Iran",claim:"Le commandement central américain (CENTCOM) annonce qu'un avion américain a détruit jeudi 3 décembre, dans le détroit d'Ormuz, un drone naval iranien qui tentait de mouiller des mines, le deuxième cas de ce type en une semaine après celui du 29 novembre.",by:[[R,2.5],[R,2.0],[C,3.0]],multi:true,k:"officielle",r:"golfe",actors:[],
@@ -386,7 +388,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-04T22:16Z", "suivies": 32, "confirmees": 18, "dementies": 0, "sans_suite": 0, "en_attente": 14, "taux_confirmation": 100, "avance_mediane_min": null, "avance_mesures": 0, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-05T02:33Z", "suivies": 33, "confirmees": 19, "dementies": 0, "sans_suite": 0, "en_attente": 14, "taux_confirmation": 100, "avance_mediane_min": null, "avance_mesures": 0, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
