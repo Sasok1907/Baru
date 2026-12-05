@@ -155,6 +155,10 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"5 déc. 03:00",terrain:"militaire",ev:"Yémen · Sanaa",claim:"Deux drones d'attaque à usage unique auraient provoqué de fortes explosions à Sanaa, la capitale yéménite tenue par les Houthis.",by:[[C,3.5]],k:"fait",r:"golfe",actors:[],
+  why:"Un analyste signale ces explosions ; un second a retransmis son message, ce qui ne compte pas comme une source distincte. Ni la cible, ni les dégâts, ni un éventuel bilan ne sont établis, l'auteur de l'attaque n'est pas indiqué et aucune réaction officielle n'est connue de nous. Aucune reprise dans la presse retrouvée à 04 h 15 UTC."},
+ {t:"4 déc. 22:34",terrain:"militaire",ev:"Iran · Jask",claim:"Des frappes aériennes américaines auraient visé à Jask, dans le sud de l'Iran, un lanceur de missiles de croisière antinavires qui tirait vers des navires dans le détroit d'Ormuz ; la défense antiaérienne iranienne aurait tiré sur des avions et des drones américains, et d'autres missiles antinavires seraient partis de Jask après la frappe.",by:[[C,3.5]],k:"fait",r:"golfe",actors:[],
+  why:"Un seul analyste rapporte cet enchaînement. Ni la destruction du lanceur, ni les cibles des missiles, ni les dégâts ne sont établis, et aucune annonce officielle américaine ou iranienne sur cette frappe n'est connue de nous. La perte d'un F-16 américain près d'Ormuz a été signalée ensuite : aucun lien entre les deux faits n'est établi par ce message. Aucune reprise dans la presse retrouvée à 04 h 15 UTC."},
  {t:"5 déc. 00:06",terrain:"militaire",ev:"Golfe · F-16 américain, détroit d'Ormuz",claim:"Un F-16 américain est tombé près du détroit d'Ormuz ; le pilote a été récupéré vivant par un drone naval américain, et Donald Trump le dit en bonne forme. La cause n'est pas établie officiellement : des responsables américains cités par la presse penchent pour un tir de missile sol-air iranien.",by:[[C,3.5],[C,3],[R,2.5],[A,4]],multi:true,k:"fait",r:"golfe",actors:[],
   why:"Un analyste, un autre analyste et plusieurs relais rapportent la perte de l'appareil, dont des vidéos présentées comme celles de la chute ; la presse américaine l'avait déjà reprise, avec la récupération du pilote par un drone naval. Le président américain a confirmé que le pilote était sauf, tout en disant qu'on ne savait pas encore si l'avion avait été touché ou s'il avait eu un problème. Un tir iranien reste donc à établir. Aucun communiqué iranien n'a été retrouvé à 02 h 40 UTC."},
  {t:"4 déc. 21:33",terrain:"militaire",ev:"Ukraine · Russie",claim:"Jusqu'à cinq bombardiers stratégiques russes Tu-160M auraient décollé de la base d'Oukraïnka, dans l'Extrême-Orient russe, en direction de l'ouest ; en cas de sortie de combat, leurs missiles de croisière pourraient atteindre l'espace aérien ukrainien tôt samedi matin.",by:[[R,2.5],[R,2.0]],multi:true,relayOnly:true,k:"fait",r:"ukraine",actors:[],
@@ -388,7 +392,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-05T02:33Z", "suivies": 33, "confirmees": 19, "dementies": 0, "sans_suite": 0, "en_attente": 14, "taux_confirmation": 100, "avance_mediane_min": null, "avance_mesures": 0, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-05T04:15Z", "suivies": 35, "confirmees": 19, "dementies": 0, "sans_suite": 0, "en_attente": 16, "taux_confirmation": 100, "avance_mediane_min": null, "avance_mesures": 0, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
