@@ -155,6 +155,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"5 déc. 13:44",terrain:"militaire",ev:"Golfe · Iran",claim:"La marine des Gardiens de la révolution diffuse des images d'un drone naval américain de type Corsair, qu'elle dit avoir saisi, après son transfert à terre en Iran.",by:[[R,2.5],[C,3.0],[R,2.0]],multi:true,partyOnly:true,k:"fait",r:"golfe",actors:[],
+  why:"Deux relais et un analyste signalent la diffusion de ces images, dont deux avec un texte identique : ce ne sont pas trois constats séparés. La saisie elle-même avait été annoncée plus tôt dans la journée par les Gardiens. Des photos circulant depuis le matin montrent un engin de ce type échoué entier sur une plage de la côte du Hormozgan, ce qui ne dit pas comment il est arrivé là ; les images n'ont pas été authentifiées par nos soins. Le lien avancé par un autre compte avec le sauvetage du pilote du F-16 américain n'est pas établi. Aucune reprise dans la presse de ces nouvelles images retrouvée à 14 h 15 UTC, hormis la diffusion attribuée à des médias iraniens."},
  {t:"5 déc. 10:41",terrain:"militaire",ev:"Golfe · Iran",claim:"Le ministre qatari de l'Énergie, Saad al-Kaabi, affirme que l'expansion gazière du Qatar prend du retard sur les volets North Field South et une partie de North Field West, les équipements nécessaires ne pouvant pas passer par le détroit d'Ormuz.",by:[[R,2.5],[R,2.5],[A,4]],multi:true,first:{s:45,at:"5 déc. 13:46"},k:"officielle",r:"golfe",actors:[],
   why:"Rapportée d'abord par deux relais, au texte identique (45/100), puis confirmée par une agence internationale et un média européen, qui citent le ministre au forum de Doha ce samedi. En septembre, la presse évoquait seulement un risque de retard. La confirmation porte sur la déclaration du ministre ; le calendrier révisé des volets retardés n'est pas établi ici."},
  {t:"5 déc. 07:51",terrain:"militaire",ev:"Golfe · Iran",claim:"Des drones iraniens auraient frappé plusieurs navires au mouillage devant Fujaïrah, aux Émirats arabes unis, dont les pétroliers Desh Viraat et Nave Andromeda ; le port aurait suspendu les opérations d'accostage.",by:[[C,3.5],[C,3.0]],multi:true,k:"fait",r:"golfe",actors:[],
@@ -400,7 +402,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-05T13:44Z", "suivies": 39, "confirmees": 23, "dementies": 0, "sans_suite": 0, "en_attente": 16, "taux_confirmation": 100, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-05T14:15Z", "suivies": 40, "confirmees": 23, "dementies": 0, "sans_suite": 0, "en_attente": 17, "taux_confirmation": 100, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
