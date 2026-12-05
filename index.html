@@ -155,6 +155,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"5 déc. 07:51",terrain:"militaire",ev:"Golfe · Iran",claim:"Des drones iraniens auraient frappé plusieurs navires au mouillage devant Fujaïrah, aux Émirats arabes unis, dont les pétroliers Desh Viraat et Nave Andromeda ; le port aurait suspendu les opérations d'accostage.",by:[[C,3.5],[C,3.0]],multi:true,k:"fait",r:"golfe",actors:[],
+  why:"Deux analystes rapportent l'attaque. Le second indique, quelques heures plus tard, que l'organisme britannique de surveillance maritime confirme que les deux navires ont été touchés ; nous n'avons pas lu ce communiqué. Des pages de presse parues après le premier message disent que le pétrolier indien Desh Viraat a été touché par un projectile d'origine inconnue au mouillage de Fujaïrah et que ses 33 marins sont indemnes. L'attribution à l'Iran, l'emploi de drones, la suspension du port et les victimes évoquées au départ ne sont pas établis. Reprise partielle dans la presse relevée à 12 h 15 UTC."},
  {t:"5 déc. 07:21",terrain:"militaire",ev:"Ukraine · Russie",claim:"Des drones russes à réaction de type Geran-4/5 auraient attaqué un entrepôt à Korosten, dans l'oblast de Jytomyr ; les autorités ukrainiennes ne diffuseraient que des photos des suites inhabituellement limitées et censurées.",by:[[C,3.5]],k:"fait",r:"ukraine",actors:[],
   why:"Un seul analyste cartographe rapporte l'attaque. Ni la nature du contenu de l'entrepôt, ni l'ampleur des dégâts, ni un éventuel bilan ne sont établis, et la raison de la censure des images n'est pas connue. Les photos officielles évoquées n'ont pas été retrouvées de manière indépendante. Aucune reprise dans la presse retrouvée à 08 h 20 UTC."},
  {t:"5 déc. 06:30",terrain:"militaire",ev:"Ukraine · Russie",claim:"Des missiles russes, balistiques Iskander-M et de croisière Kh-101, auraient visé et touché dans la matinée la centrale hydroélectrique de Kaniv, sur le Dniepr, dans l'oblast de Tcherkassy.",by:[[C,3.5],[R,2.0]],multi:true,k:"fait",r:"ukraine",actors:[],
@@ -396,7 +398,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-05T08:20Z", "suivies": 37, "confirmees": 21, "dementies": 0, "sans_suite": 0, "en_attente": 16, "taux_confirmation": 100, "avance_mediane_min": null, "avance_mesures": 0, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-05T12:15Z", "suivies": 38, "confirmees": 21, "dementies": 0, "sans_suite": 0, "en_attente": 17, "taux_confirmation": 100, "avance_mediane_min": null, "avance_mesures": 0, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
