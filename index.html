@@ -155,6 +155,10 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"5 déc. 07:21",terrain:"militaire",ev:"Ukraine · Russie",claim:"Des drones russes à réaction de type Geran-4/5 auraient attaqué un entrepôt à Korosten, dans l'oblast de Jytomyr ; les autorités ukrainiennes ne diffuseraient que des photos des suites inhabituellement limitées et censurées.",by:[[C,3.5]],k:"fait",r:"ukraine",actors:[],
+  why:"Un seul analyste cartographe rapporte l'attaque. Ni la nature du contenu de l'entrepôt, ni l'ampleur des dégâts, ni un éventuel bilan ne sont établis, et la raison de la censure des images n'est pas connue. Les photos officielles évoquées n'ont pas été retrouvées de manière indépendante. Aucune reprise dans la presse retrouvée à 08 h 20 UTC."},
+ {t:"5 déc. 06:30",terrain:"militaire",ev:"Ukraine · Russie",claim:"Des missiles russes, balistiques Iskander-M et de croisière Kh-101, auraient visé et touché dans la matinée la centrale hydroélectrique de Kaniv, sur le Dniepr, dans l'oblast de Tcherkassy.",by:[[C,3.5],[R,2.0]],multi:true,k:"fait",r:"ukraine",actors:[],
+  why:"Un analyste cartographe et un relais favorable à la Russie rapportent des tirs puis des impacts sur la centrale. D'après une reprise dans la presse, le chef de l'administration régionale de Tcherkassy fait état d'une attaque massive sur Kaniv, de dégâts aux infrastructures et d'un arrêt de la circulation sur le barrage ; l'heure de parution, donnée sans fuseau, n'a pas pu être comparée avec certitude à celle des premiers messages. L'état de la centrale et du barrage, le nombre de missiles ayant atteint leur cible et un éventuel bilan ne sont pas établis."},
  {t:"5 déc. 03:00",terrain:"militaire",ev:"Yémen · Sanaa",claim:"De fortes explosions ont secoué à l'aube Sanaa, la capitale yéménite tenue par les Houthis, sur fond d'intense activité de drones.",by:[[C,3.5],[A,4]],multi:true,k:"fait",r:"golfe",actors:[],
   why:"Signalée par un analyste, l'information avait déjà été reprise par la presse yéménite avant son message : explosions successives à l'aube du 5 décembre et survols intensifs de drones, avec des frappes sur des sites houthis rapportées par des sources locales. Les explosions sont retenues comme établies. Le nombre et le modèle des drones avancés au départ (deux engins à usage unique) n'ont pas été retrouvés et ne sont pas repris ici. L'auteur des frappes, les dégâts et un éventuel bilan restent à établir."},
  {t:"4 déc. 22:34",terrain:"militaire",ev:"Iran · Jask",claim:"Des frappes aériennes américaines auraient visé à Jask, dans le sud de l'Iran, un lanceur de missiles de croisière antinavires qui tirait vers des navires dans le détroit d'Ormuz ; la défense antiaérienne iranienne aurait tiré sur des avions et des drones américains, et d'autres missiles antinavires seraient partis de Jask après la frappe.",by:[[C,3.5]],k:"fait",r:"golfe",actors:[],
@@ -392,7 +396,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-05T07:44Z", "suivies": 35, "confirmees": 21, "dementies": 0, "sans_suite": 0, "en_attente": 14, "taux_confirmation": 100, "avance_mediane_min": null, "avance_mesures": 0, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-05T08:20Z", "suivies": 37, "confirmees": 21, "dementies": 0, "sans_suite": 0, "en_attente": 16, "taux_confirmation": 100, "avance_mediane_min": null, "avance_mesures": 0, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
