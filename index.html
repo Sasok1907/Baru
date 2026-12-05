@@ -107,6 +107,23 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .bilan-grid dd{order:1;margin:0;font-family:var(--display);font-size:30px;font-weight:600;line-height:1.1}
 .bilan-grid .na{font-size:22px;color:var(--muted)}
 .bilan .note{font-size:13px;color:var(--muted);max-width:75ch}
+
+.point,.prev{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.point .stamp,.prev .stamp{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.point .blk{display:flex;flex-direction:column;gap:4px;max-width:72ch}
+.point .blk h3{font-size:17px;font-weight:600}
+.point .blk p{font-size:15px}
+.point .watch{border-top:1px solid var(--line);padding-top:12px;font-size:14px;max-width:72ch}
+.gauge{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.gauge div{border:1px solid var(--line);border-radius:6px;padding:8px 6px;text-align:center;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.gauge div b{font-family:var(--mono);font-size:18px;font-weight:500;color:var(--ink)}
+.gauge div.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.gauge div.on b{color:var(--bg)}
+.prev .lvl{font-family:var(--display);font-size:18px;font-weight:600}
+.prev ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:3px;max-width:72ch}
+.prev table{min-width:0}
+.prev .note{font-size:13px;color:var(--muted);max-width:72ch}
+@media (max-width:480px){.gauge div{font-size:11px;padding:6px 2px}}
 </style>
 </head>
 <body>
@@ -116,6 +133,23 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
     <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
     <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
   </header>
+
+  <section id="point" class="point" aria-labelledby="point-t">
+    <h2 id="point-t">Le point du jour</h2>
+    <p class="stamp" id="point-stamp"></p>
+    <div id="point-body"></div>
+    <p class="watch" id="point-watch"></p>
+  </section>
+
+  <section id="prevision" class="prev" aria-labelledby="prev-t">
+    <h2 id="prev-t">Prévision · Russie et OTAN</h2>
+    <p class="stamp" id="prev-stamp"></p>
+    <div class="gauge" id="prev-gauge"></div>
+    <p class="lvl" id="prev-lvl"></p>
+    <div class="scroll"><table><thead><tr><th>Niveau le plus haut atteint</th><th>d’ici 1 semaine</th><th>d’ici 1 mois</th></tr></thead><tbody id="prev-rows"></tbody></table></div>
+    <ul id="prev-why"></ul>
+    <p class="note" id="prev-note"></p>
+  </section>
 
   <section id="bilan" class="bilan" aria-labelledby="bilan-t">
     <h2 id="bilan-t">Bilan de fiabilité</h2>
@@ -409,6 +443,29 @@ const BILAN={"mis_a_jour": "2026-12-05T14:15Z", "suivies": 40, "confirmees": 23,
   const cell=(v,l)=>'<div><dd'+(v==null?' class="na"':'')+'>'+(v==null?'à mesurer':v)+'</dd><dt>'+l+'</dt></div>';
   g.innerHTML=cell(BILAN.suivies,'infos suivies')+cell(BILAN.confirmees,'confirmées par la presse')+cell(BILAN.dementies,'démenties')+cell(BILAN.en_attente,'en attente')+cell(dur(BILAN.avance_mediane_min),'avance médiane sur la presse');
   n.textContent='Chaque info publiée est suivie jusqu\u2019à sa confirmation, son démenti ou l\u2019absence de suite après 72 h. '+(BILAN.echantillon_reduit?'Échantillon réduit : le suivi a commencé le 3 décembre, ces chiffres ne sont pas encore significatifs. ':'')+'L\u2019avance est un minimum : elle dépend des reprises que nous retrouvons. Mise à jour le '+BILAN.mis_a_jour.slice(8,10)+'/'+BILAN.mis_a_jour.slice(5,7)+' à '+BILAN.mis_a_jour.slice(11,16)+' UTC.';
+})();
+
+const POINT={"jour":"samedi 5 décembre 2026","maj":"17 h (heure de Paris)","blocs":[
+{"t":"Golfe et détroit d’Ormuz","p":"La nuit a été marquée par la chute d’un F-16 américain près du détroit : le pilote a été récupéré vivant par un drone naval, et la cause reste à établir, un tir sol-air iranien étant évoqué sans être confirmé. Dans les heures précédentes, des frappes américaines auraient visé un lanceur de missiles antinavires à Jask, et le commandement central américain a annoncé la destruction d’un drone naval iranien chargé de mines, le deuxième en une semaine. Côté iranien, les Gardiens de la révolution montrent un drone naval américain qu’ils disent avoir saisi, et des drones iraniens auraient touché des navires au mouillage devant Fujaïrah, ce qui n’est pas confirmé."},
+{"t":"Ukraine et Russie","p":"Une attaque massive de missiles russes a touché plusieurs sites énergétiques dans la matinée, dont la centrale hydroélectrique de Kaniv. Des bombardiers stratégiques russes auraient décollé la veille en direction de l’ouest, et des drones à réaction auraient visé un entrepôt à Korosten. Le bilan et l’étendue des dégâts ne sont pas établis."},
+{"t":"Yémen","p":"De fortes explosions ont été signalées à l’aube à Sanaa, sur fond d’intense activité de drones. L’auteur et la cible ne sont pas précisés."}],
+"surveiller":"À surveiller : la cause officielle de la chute du F-16 et la réponse américaine si un tir iranien est établi, puis l’ampleur des coupures d’électricité en Ukraine."};
+const PREV={"etabli":"5 décembre 2026","niveau":3,"libelle":"Des troubles sont à prévoir","pente":"avec une pente vers le niveau 4",
+"niveaux":["Routine","Événements modérés","Troubles à prévoir","Fortes tensions","Événements graves imminents"],
+"lignes":[["1 ou 2 (routine, événements modérés)","≈ 35 %","≈ 22 %"],["3 (troubles)","≈ 45 %","≈ 47 %"],["4 (fortes tensions)","≈ 18 %","≈ 28 %"],["5 (événements graves imminents)","≈ 2 %","≈ 3 %"]],
+"pourquoi":["Incidents répétés de drones et de violations d’espace aérien dans les pays baltes depuis 2025.","Frontière entre l’Estonie et la Russie fermée depuis le 1er décembre, accusations de sabotage attribuées au renseignement militaire russe.","Propos ambigus de Trump sur l’article 5 le 2 décembre, avertissement du chef de l’OTAN le 1er, tensions autour de Kaliningrad."],
+"note":"Estimation de jugement, non calculée. Elle sera confrontée aux faits le 12 décembre et le 5 janvier, puis son exactitude sera publiée ici. Les réseaux sociaux ne sont pas encore couverts."};
+(function(){
+  const e=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  document.getElementById('point-stamp').textContent=POINT.jour+' · mis à jour à '+POINT.maj+' · synthèse des fiches ci-dessous, avec les mêmes réserves';
+  document.getElementById('point-body').innerHTML=POINT.blocs.map(b=>'<div class="blk"><h3>'+e(b.t)+'</h3><p>'+e(b.p)+'</p></div>').join('');
+  document.getElementById('point-watch').textContent=POINT.surveiller;
+  document.getElementById('prev-stamp').textContent='Établie le '+PREV.etabli+' · estimation de jugement';
+  document.getElementById('prev-gauge').innerHTML=PREV.niveaux.map((n,i)=>'<div'+(i+1===PREV.niveau?' class="on" aria-current="true"':'')+'><b>'+(i+1)+'</b>'+e(n)+'</div>').join('');
+  document.getElementById('prev-lvl').textContent='Niveau '+PREV.niveau+' sur 5 : '+PREV.libelle+', '+PREV.pente+'.';
+  document.getElementById('prev-rows').innerHTML=PREV.lignes.map(r=>'<tr><td>'+e(r[0])+'</td><td class="num">'+e(r[1])+'</td><td class="num">'+e(r[2])+'</td></tr>').join('');
+  document.getElementById('prev-why').innerHTML=PREV.pourquoi.map(x=>'<li>'+e(x)+'</li>').join('');
+  document.getElementById('prev-note').textContent=PREV.note;
 })();
 </script>
 </body>
