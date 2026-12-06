@@ -129,7 +129,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2, 3 et 6 déc. 2026</small></div>
+    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2, 3, 5 et 6 déc. 2026</small></div>
     <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
     <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
   </header>
@@ -189,6 +189,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"6 déc. 07:31",terrain:"militaire",ev:"Golfe · Iran",claim:"L'Iran publie un avis aux navigants (NOTAM) prévenant que le conflit pourrait s'étendre aux eaux internationales du golfe Persique et à une partie du golfe d'Oman à l'ouest du 59e méridien est, avec des risques militaires signalés à la navigation aérienne ; l'avis court du 6 décembre, 05 h 57 UTC, au 10 janvier 2027, 20 h 30 UTC.",by:[[C,3.0],[R,2.0],[C,3.0]],multi:true,k:"fait",r:"golfe",actors:[],
+  why:"Un analyste et deux relais rapportent le contenu de l'avis, dont deux au moins avec un texte quasi identique : ce ne sont pas trois constats indépendants. Le texte officiel du NOTAM n'a pas pu être consulté directement ; les dates et la zone sont celles rapportées. L'avis élargit un cadre déjà en vigueur, mais sa portée exacte n'est pas établie. Aucune reprise dans la presse retrouvée à 10 h 14 UTC."},
  {t:"6 déc. 07:06",terrain:"militaire",ev:"Levant",claim:"Israël aurait frappé cette nuit l'appartement où se trouvait le chef militaire du Hamas à Gaza, dans une tentative de l'éliminer, selon un relais citant des responsables israéliens de la sécurité.",by:[[C,3]],k:"fait",r:"levant",actors:[],
   why:"Un seul relais rapporte la frappe, en citant des responsables israéliens non nommés. Le sort de la cible n'est pas connu et rien n'indique si elle est morte ou blessée. Aucune confirmation officielle à ce stade. Aucune reprise dans la presse retrouvée à 7 h 42 UTC (recherches en anglais et en français)."},
  {t:"6 déc. 05:48",terrain:"militaire",ev:"Levant",claim:"Israël aurait tenté dans la nuit d'assassiner à Gaza le chef de l'aile militaire du Hamas, Nafez Subaih ; on ignore s'il est vivant ou mort.",by:[[C,3.5],[C,3.0]],multi:true,k:"fait",r:"levant",actors:[],
@@ -450,7 +452,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-06T07:42Z", "suivies": 47, "confirmees": 28, "dementies": 0, "sans_suite": 0, "en_attente": 19, "taux_confirmation": 100, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-06T10:14Z", "suivies": 48, "confirmees": 28, "dementies": 0, "sans_suite": 0, "en_attente": 20, "taux_confirmation": 100, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
