@@ -189,6 +189,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"6 déc. 07:06",terrain:"militaire",ev:"Levant",claim:"Israël aurait frappé cette nuit l'appartement où se trouvait le chef militaire du Hamas à Gaza, dans une tentative de l'éliminer, selon un relais citant des responsables israéliens de la sécurité.",by:[[C,3]],k:"fait",r:"levant",actors:[],
+  why:"Un seul relais rapporte la frappe, en citant des responsables israéliens non nommés. Le sort de la cible n'est pas connu et rien n'indique si elle est morte ou blessée. Aucune confirmation officielle à ce stade. Aucune reprise dans la presse retrouvée à 7 h 42 UTC (recherches en anglais et en français)."},
  {t:"6 déc. 05:48",terrain:"militaire",ev:"Levant",claim:"Israël aurait tenté dans la nuit d'assassiner à Gaza le chef de l'aile militaire du Hamas, Nafez Subaih ; on ignore s'il est vivant ou mort.",by:[[C,3.5],[C,3.0]],multi:true,k:"fait",r:"levant",actors:[],
   why:"Deux analystes rapportent une tentative d'assassinat israélienne visant le chef militaire du Hamas pendant la nuit. Le sort de la cible n'est pas connu et aucune confirmation officielle, israélienne ou du Hamas, n'est établie à ce stade. Aucune reprise dans la presse retrouvée à 06 h 16 UTC."},
  {t:"5 déc. 19:04",terrain:"diplomatique",ev:"Golfe · Iran",claim:"La marine des Gardiens de la révolution affirme que cinq pétroliers ont pris feu après des explosions, dans l'après-midi, à l'est du détroit d'Ormuz ; selon elle, ils tentaient des transbordements de brut non autorisés, systèmes de suivi coupés.",by:[[R,2.5],[R,2.0],[A,4]],multi:true,k:"officielle",r:"golfe",actors:[],
@@ -448,7 +450,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-06T06:14Z", "suivies": 46, "confirmees": 28, "dementies": 0, "sans_suite": 0, "en_attente": 18, "taux_confirmation": 100, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-06T07:42Z", "suivies": 47, "confirmees": 28, "dementies": 0, "sans_suite": 0, "en_attente": 19, "taux_confirmation": 100, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
