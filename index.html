@@ -189,6 +189,10 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"6 déc. 20:17",terrain:"militaire",ev:"Ukraine · Kyiv, drones",claim:"Environ cinquante drones Geran auraient frappé Kyiv en quelques heures, avec des informations de frappes sur la centrale thermique CHP-6.",by:[[C,3.5],[R,2.0]],multi:true,k:"fait",r:"ukraine",actors:[],
+  why:"Deux comptes de types différents rapportent cette vague, dont un à tonalité pro-russe. Le nombre de drones, les cibles touchées et les dégâts ne sont pas établis, et aucune annonce des autorités ukrainiennes n'est connue de nous. Aucune reprise dans la presse retrouvée à 22 h 20 UTC."},
+ {t:"6 déc. 20:01",terrain:"militaire",ev:"Golfe · Iran, blocus américain",claim:"Le commandement militaire américain pour le Moyen-Orient dit qu'un avion américain a frappé avec des munitions de précision le pétrolier Fogas, sous pavillon angolais, dans le golfe d'Oman ; selon lui, l'équipage avait ignoré à plusieurs reprises les consignes des forces américaines en tentant de forcer le blocus de l'Iran.",by:[[R,2.5],[C,3.0],[R,2.0]],multi:true,k:"officielle",r:"golfe",actors:[],
+  why:"Trois comptes relaient ce qui est présenté comme un communiqué du commandement américain, partie au conflit ; nous ne l'avons pas lu directement. Les dégâts, le sort de l'équipage et la version du navire ne sont pas établis. Aucune reprise dans la presse retrouvée à 22 h 20 UTC."},
  {t:"6 déc. 15:43",terrain:"militaire",ev:"Afrique · Sahel · Maghreb",claim:"Un conseil de tribus libyennes demande aux autorités de faire partir tous les ressortissants ukrainiens du territoire libyen et de mettre fin à toute activité militaire menée hors du cadre légal de l'État.",by:[[R,2.5],[C,3]],multi:true,k:"officielle",r:"afrique",actors:[],
   why:"Deux comptes de types différents relaient cette demande, attribuée à un conseil tribal ; son poids réel et son lien avec les autorités ne sont pas établis, et le texte de la déclaration n'a pas été consulté directement. Elle s'inscrit dans un contexte de tensions autour d'une présence ukrainienne présumée en Libye. Aucune reprise dans la presse retrouvée à 20 h 14 UTC."},
  {t:"6 déc. 15:45",terrain:"militaire",ev:"Golfe · Moyen-Orient · Navires américains",claim:"Le groupe amphibie du porte-hélicoptères américain Makin Island, avec la 13e unité expéditionnaire des Marines, est entré dans la zone de responsabilité du commandement central américain après avoir traversé l'océan Indien ; le commandement parle d'un déploiement programmé.",by:[[R,2.5],[C,3]],multi:true,k:"officielle",r:"golfe",actors:[],
@@ -462,7 +466,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-06T20:14Z", "suivies": 53, "confirmees": 28, "dementies": 0, "sans_suite": 0, "en_attente": 25, "taux_confirmation": 100, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-06T22:14Z", "suivies": 55, "confirmees": 28, "dementies": 0, "sans_suite": 0, "en_attente": 27, "taux_confirmation": 100, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
