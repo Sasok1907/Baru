@@ -189,6 +189,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"6 déc. 15:45",terrain:"militaire",ev:"Golfe · Moyen-Orient · Navires américains",claim:"Le groupe amphibie du porte-hélicoptères américain Makin Island, avec la 13e unité expéditionnaire des Marines, est entré dans la zone de responsabilité du commandement central américain après avoir traversé l'océan Indien ; le commandement parle d'un déploiement programmé.",by:[[R,2.5],[C,3]],multi:true,k:"officielle",r:"golfe",actors:[],
+  why:"Deux comptes rapportent une annonce attribuée au commandement central américain, partie directement concernée : le mouvement lui-même est donc plausible. Le qualificatif « déploiement programmé » est la présentation du commandement, pas un constat indépendant ; sa portée dans le conflit actuel n'est pas établie. Aucune reprise dans la presse retrouvée à 19 h 45 UTC (recherches en anglais et en français ; les résultats ne portent que sur un départ de San Diego fin septembre)."},
  {t:"6 déc. 17:56",terrain:"diplomatique",ev:"Ukraine · Russie",claim:"Un Boeing 757 du département américain de la Justice aurait fait dimanche un aller-retour rapide entre Riga et l'aéroport moscovite de Vnoukovo, d'après des données de suivi de vol ; aucune visite officielle n'avait été annoncée de part ni d'autre.",by:[[R,2.5],[R,2.0],[R,2.0],[C,3.0]],multi:true,k:"officielle",r:"ukraine",actors:[],
   why:"Quatre relais reprennent l'information, dont plusieurs du même camp : c'est en pratique une seule source indépendante, fondée sur des données publiques de suivi de vol. Le vol lui-même est plausible, mais l'identité des passagers, l'objet du voyage et son caractère officiel ne sont pas établis, et aucune des deux parties ne l'a commenté. Aucune reprise dans la presse retrouvée à 18 h 14 UTC."},
  {t:"6 déc. 15:54",terrain:"diplomatique",ev:"Venezuela · Accords pétroliers",claim:"La Maison Blanche aurait averti l'opposante vénézuélienne Maria Corina Machado de ne pas chercher à remettre en cause les accords pétroliers négociés par Washington, présentés comme permanents ; une remise en cause provoquerait un différend grave. Un conseiller de Machado répondrait que son camp respecterait les engagements pris.",by:[[R,2.5],[C,3]],multi:true,k:"officielle",r:"monde",actors:[],
@@ -458,7 +460,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-06T18:14Z", "suivies": 51, "confirmees": 28, "dementies": 0, "sans_suite": 0, "en_attente": 23, "taux_confirmation": 100, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-06T19:43Z", "suivies": 52, "confirmees": 28, "dementies": 0, "sans_suite": 0, "en_attente": 24, "taux_confirmation": 100, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
