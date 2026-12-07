@@ -189,6 +189,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"6 déc. 21:31",terrain:"militaire",ev:"Golfe · Iran",claim:"Deux nouveaux missiles auraient été tirés depuis Nariman, sur l'île iranienne de Qeshm, alors que l'Iran poursuivrait ses tirs contre des navires dans le détroit d'Ormuz ; plus d'une douzaine de départs auraient été signalés pour la seule journée de dimanche.",by:[[C,3.5],[C,3.0]],multi:true,k:"fait",r:"golfe",actors:[],
+  why:"Deux analystes rapportent ces tirs. Ni les cibles ni d'éventuels dégâts de ces deux missiles ne sont connus, et ni l'Iran ni les États-Unis ne les ont confirmés dans ce que nous avons consulté. Le décompte de la journée repose sur des signalements non vérifiés. Aucune reprise dans la presse retrouvée à 00 h 15 UTC."},
  {t:"6 déc. 20:17",terrain:"militaire",ev:"Ukraine · Kyiv, drones",claim:"Environ cinquante drones Geran auraient frappé Kyiv en quelques heures, avec des informations de frappes sur la centrale thermique CHP-6.",by:[[C,3.5],[R,2.0]],multi:true,k:"fait",r:"ukraine",actors:[],
   why:"Deux comptes de types différents rapportent cette vague, dont un à tonalité pro-russe. Le nombre de drones, les cibles touchées et les dégâts ne sont pas établis, et aucune annonce des autorités ukrainiennes n'est connue de nous. Aucune reprise dans la presse retrouvée à 22 h 20 UTC."},
  {t:"6 déc. 20:01",terrain:"militaire",ev:"Golfe · Iran, blocus américain",claim:"Le commandement militaire américain pour le Moyen-Orient dit qu'un avion américain a frappé avec des munitions de précision le pétrolier Fogas, sous pavillon angolais, dans le golfe d'Oman ; selon lui, l'équipage avait ignoré à plusieurs reprises les consignes des forces américaines en tentant de forcer le blocus de l'Iran.",by:[[R,2.5],[C,3.0],[R,2.0]],multi:true,k:"officielle",r:"golfe",actors:[],
@@ -466,7 +468,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-06T22:14Z", "suivies": 55, "confirmees": 28, "dementies": 0, "sans_suite": 0, "en_attente": 27, "taux_confirmation": 100, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-07T00:15Z", "suivies": 56, "confirmees": 28, "dementies": 0, "sans_suite": 0, "en_attente": 28, "taux_confirmation": 100, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
