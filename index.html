@@ -189,6 +189,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"7 déc. 14:33",terrain:"militaire",ev:"Ukraine · Russie",claim:"La Russie conteste l'opération ukrainienne « Baleine » : images à l'appui, ses forces affirment tenir fermement les villages autour d'Oleksandrivka, sans aucune troupe ukrainienne à proximité, alors que Kyiv dit y avoir repris plus de 800 km².",by:[[R,2.5],[R,2.0]],multi:true,relayOnly:true,k:"fait",r:"ukraine",actors:[],
+  why:"Deux relais pro-russes diffusent ce démenti, que l'un d'eux attribue au ministère russe de la Défense. C'est la version d'une partie au conflit : les images n'ont pas été vérifiées ni géolocalisées. Les gains revendiqués par Kyiv, eux, ont été rapportés par la presse ces derniers jours, comme des affirmations ukrainiennes. Aucune reprise du démenti dans la presse retrouvée à 16 h 17 UTC."},
  {t:"7 déc. 05:04",terrain:"militaire",ev:"Ukraine · Russie",claim:"Plusieurs drones russes Geran-2 auraient frappé Kryvyï Rih, dans la région de Dnipropetrovsk, au cours de la nuit, provoquant un important incendie ; une sous-station électrique figurerait parmi les cibles touchées.",by:[[C,3.5],[R,2.5],[R,2.0]],multi:true,k:"fait",r:"ukraine",actors:[],
   why:"Un analyste et deux relais font état de cette attaque nocturne et d'un incendie. Le ministère russe de la Défense affirme de son côté avoir visé une entreprise de réparation d'embarcations militaires : c'est la version d'une partie au conflit, non vérifiée. La sous-station touchée n'est signalée que par une partie de ces comptes, et ni bilan ni étendue des dégâts ne sont connus. Aucune reprise dans la presse retrouvée à 07 h 14 UTC."},
  {t:"6 déc. 21:31",terrain:"militaire",ev:"Golfe · Iran",claim:"Deux nouveaux missiles auraient été tirés depuis Nariman, sur l'île iranienne de Qeshm, alors que l'Iran poursuivrait ses tirs contre des navires dans le détroit d'Ormuz ; plus d'une douzaine de départs auraient été signalés pour la seule journée de dimanche.",by:[[C,3.5],[C,3.0]],multi:true,k:"fait",r:"golfe",actors:[],
@@ -470,7 +472,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-07T07:45Z", "suivies": 57, "confirmees": 28, "dementies": 0, "sans_suite": 10, "en_attente": 19, "taux_confirmation": 74, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-07T16:15Z", "suivies": 58, "confirmees": 28, "dementies": 0, "sans_suite": 10, "en_attente": 20, "taux_confirmation": 74, "avance_mediane_min": 50, "avance_mesures": 1, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
