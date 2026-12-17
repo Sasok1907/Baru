@@ -189,6 +189,10 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"17 déc. 18:49",terrain:"militaire",ev:"Iran · Jask et Larak",claim:"De très nombreux tirs de missiles auraient eu lieu ce soir depuis Jask et l'île de Larak, dans la province iranienne d'Hormozgan.",by:[[C,3.0]],k:"fait",r:"golfe",actors:[],
+  why:"Un seul analyste rapporte ces tirs, sans image ni chiffre. Plus tôt dans la journée, un autre compte faisait état, d'après des témoignages locaux, de plus de quarante missiles tirés depuis le sud de l'Iran en six heures : il ne s'agit pas d'une confirmation de cette salve du soir. Ni le nombre de missiles, ni leurs cibles, ni d'éventuels dégâts ne sont connus, et aucune annonce officielle n'a été relevée. Aucune reprise dans la presse retrouvée à 18 h 57 UTC."},
+ {t:"17 déc. 18:12",terrain:"diplomatique",ev:"Gaza · Police civile",claim:"Le Conseil de la paix soutenu par les États-Unis et le comité national chargé d'administrer Gaza auraient signé avec l'Égypte un protocole d'accord pour former les recrues d'une nouvelle police civile à Gaza, avec une première promotion d'environ 400 Palestiniens à partir de la mi-janvier.",by:[[C,3.5],[C,3.0]],multi:true,k:"officielle",r:"levant",actors:[],
+  why:"Deux analystes rapportent la signature et donnent les mêmes détails : formation de dix semaines dans des établissements du ministère égyptien de l'Intérieur, ouverte aussi aux femmes. La formation de policiers palestiniens par l'Égypte avait été annoncée il y a plusieurs mois ; l'élément nouveau est le protocole signé et son calendrier. Nous n'avons pas retrouvé le texte ni de communiqué des signataires. Aucune reprise de cette signature dans la presse retrouvée à 18 h 57 UTC."},
  {t:"16 déc. 23:05",terrain:"militaire",ev:"Arabie saoudite · Sites pétroliers",claim:"De grands feux, peut-être liés à du torchage d'urgence sur des installations pétrolières, auraient été repérés par satellite en au moins huit points de l'est de l'Arabie saoudite, avec au moins cinq grandes colonnes de fumée visibles sur des images du jour.",by:[[C,3.0]],k:"analyse",r:"golfe",actors:[],
   why:"Un seul analyste, qui s'appuie sur des détections satellitaires d'incendie puis sur des images haute résolution que nous n'avons pas vérifiées. Il rattache ces feux à un incident signalé la veille et évoque comme cause possible une attaque houthie : c'est une hypothèse, pas un fait établi. Ni les sites touchés, ni d'éventuels dégâts, ni une confirmation saoudienne ou houthie de ce lien ne sont connus. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
  {t:"16 déc. 21:38",terrain:"militaire",ev:"Irak · Al-Muthanna",claim:"Le service irakien de contre-terrorisme aurait saisi six drones d'attaque à réaction Hadid-110, de fabrication iranienne, dans la province d'Al-Muthanna, à la suite d'un renseignement.",by:[[R,2.0]],relayOnly:true,k:"fait",r:"levant",actors:[],
@@ -482,7 +486,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-17T02:55Z", "suivies": 63, "confirmees": 39, "dementies": 0, "sans_suite": 12, "en_attente": 12, "taux_confirmation": 76, "avance_mediane_min": 69, "avance_mesures": 2, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-17T18:58Z", "suivies": 65, "confirmees": 39, "dementies": 0, "sans_suite": 12, "en_attente": 14, "taux_confirmation": 76, "avance_mediane_min": 69, "avance_mesures": 2, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
