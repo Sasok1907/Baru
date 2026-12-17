@@ -129,7 +129,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2, 3, 5, 6, 7 et 16 déc. 2026</small></div>
+    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2, 3, 5, 6, 7, 16 et 17 déc. 2026</small></div>
     <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
     <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
   </header>
@@ -189,6 +189,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"16 déc. 23:05",terrain:"militaire",ev:"Arabie saoudite · Sites pétroliers",claim:"De grands feux, peut-être liés à du torchage d'urgence sur des installations pétrolières, auraient été repérés par satellite en au moins huit points de l'est de l'Arabie saoudite, avec au moins cinq grandes colonnes de fumée visibles sur des images du jour.",by:[[C,3.0]],k:"analyse",r:"golfe",actors:[],
+  why:"Un seul analyste, qui s'appuie sur des détections satellitaires d'incendie puis sur des images haute résolution que nous n'avons pas vérifiées. Il rattache ces feux à un incident signalé la veille et évoque comme cause possible une attaque houthie : c'est une hypothèse, pas un fait établi. Ni les sites touchés, ni d'éventuels dégâts, ni une confirmation saoudienne ou houthie de ce lien ne sont connus. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
+ {t:"16 déc. 21:38",terrain:"militaire",ev:"Irak · Al-Muthanna",claim:"Le service irakien de contre-terrorisme aurait saisi six drones d'attaque à réaction Hadid-110, de fabrication iranienne, dans la province d'Al-Muthanna, à la suite d'un renseignement.",by:[[R,2.0]],relayOnly:true,k:"fait",r:"levant",actors:[],
+  why:"Un seul compte relais rapporte la saisie, datée du 16 décembre. Nous n'avons pas retrouvé d'annonce officielle irakienne. Ni le lieu précis, ni les détenteurs des drones, ni leur destination, ni d'éventuelles arrestations ne sont connus. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
+ {t:"16 déc. 20:55",terrain:"militaire",ev:"Yémen · Taëz",claim:"Les forces houthies auraient pris Al-Awat, Al-Anin et Yanan, supprimant une tête de pont des forces gouvernementales yéménites entre Al-Shaqab et le Jabal al-Arus ; de violents combats seraient en cours autour de cette montagne et du village de Watir.",by:[[C,3.0]],k:"fait",r:"golfe",actors:[],
+  why:"Un seul analyste rapporte cette avancée. La prise des trois localités n'est confirmée ni par les Houthis ni par le gouvernement yéménite dans ce que nous avons consulté, et aucun bilan n'est connu. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
  {t:"16 déc. 14:15",terrain:"militaire",ev:"Ukraine · Russie",claim:"Le président turc Erdogan indique que des responsables turcs ont discuté des systèmes antiaériens russes S-400 avec l'Indonésie et que la Turquie est en consultation étroite avec la Russie sur ce dossier.",by:[[R,2.5],[R,2.0]],multi:true,relayOnly:true,k:"officielle",r:"ukraine",actors:[],
   why:"Deux comptes relais rapportent ces propos, attribués au président turc. La presse avait déjà évoqué ces derniers jours un projet de transfert vers l'Indonésie, et des titres faisaient état d'un démenti indonésien ; le fait nouveau serait la confirmation par le président lui-même. Ni accord conclu ni feu vert russe ne sont établis. Aucune reprise de cette déclaration dans la presse retrouvée à 18 h 56 UTC."},
  {t:"7 déc. 17:55",terrain:"militaire",ev:"Golfe · Iran",claim:"La marine des Gardiens de la révolution affirme que trois pétroliers ont subi des explosions et pris feu ce lundi après avoir heurté des mines dans le détroit d'Ormuz.",by:[[R,2.0],[R,2.5]],multi:true,relayOnly:true,k:"fait",r:"golfe",actors:[],
@@ -476,7 +482,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-16T18:56Z", "suivies": 60, "confirmees": 39, "dementies": 0, "sans_suite": 12, "en_attente": 9, "taux_confirmation": 76, "avance_mediane_min": 69, "avance_mesures": 2, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-17T02:55Z", "suivies": 63, "confirmees": 39, "dementies": 0, "sans_suite": 12, "en_attente": 12, "taux_confirmation": 76, "avance_mediane_min": 69, "avance_mesures": 2, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
