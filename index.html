@@ -129,7 +129,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2, 3 et 19 déc. 2026</small></div>
+    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2 et 3 déc. 2026 et du 20 déc. 2026</small></div>
     <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
     <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
   </header>
@@ -189,6 +189,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"20 déc. 02:28",terrain:"militaire",ev:"Golfe · Iran",claim:"Le secrétaire d'État américain Marco Rubio affirme que le trafic dans le détroit d'Ormuz est rétabli à 80 % et que le seul pétrole qui n'y transite pas est le pétrole iranien.",by:[[C,3.5],[R,2.5]],multi:true,k:"fait",r:"golfe",actors:[],
+  why:"Deux comptes de types différents relaient la même déclaration, attribuée à un responsable américain. Le contexte, la date exacte des propos et la mesure utilisée pour le chiffre de 80 % ne sont pas précisés. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
+ {t:"19 déc. 19:04",terrain:"militaire",ev:"Golfe · Yémen, Ras Isa",claim:"La coalition menée par l'Arabie saoudite annonce avoir frappé trois navires dans le port yéménite de Ras Isa, qu'elle accuse d'acheminer des ressources vitales sans autorisation d'entrée ; les Houthis auraient de leur côté publié des avertissements d'évacuation visant des ports saoudiens, dont Yanbu.",by:[[C,3.0]],k:"officielle",r:"golfe",actors:[],
+  why:"Un seul analyste rapporte à la fois l'annonce de la coalition et les avertissements houthis ; la liste complète des sites visés par ces avertissements n'est pas lisible dans le message. Ni le bilan ni les dégâts ne sont établis. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
+ {t:"19 déc. 22:27",terrain:"militaire",ev:"Turquie · Van",claim:"Un séisme de magnitude 5,7 a frappé la province de Van, dans l'est de la Turquie, suivi de plus de 26 répliques, selon deux comptes.",by:[[R,2.0],[R,2.5]],multi:true,relayOnly:true,k:"fait",r:"golfe",actors:[],
+  why:"Deux relais reprennent le même message sans source primaire citée ; ni victimes, ni dégâts, ni épicentre précis ne sont indiqués. Les services sismologiques turcs ne sont pas cités. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
  {t:"19 déc. 13:17",terrain:"militaire",ev:"Ukraine · Menace aérienne",claim:"Les services de renseignement américains auraient averti le renseignement militaire ukrainien que la menace d'une attaque combinée de missiles et de drones impliquant des bombardiers stratégiques russes Tu-95MS et Tu-160M est prolongée et devrait durer 36 à 48 heures.",by:[[C,3.5],[R,2.0]],multi:true,k:"fait",r:"ukraine",actors:[],
   why:"Deux comptes, un analyste cartographe et un relais, rapportent cet avertissement. Il est attribué à des services américains, sans communiqué officiel retrouvé ni de la partie américaine ni de la partie ukrainienne. Ce qui est établi : seulement que l'avertissement est rapporté, pas qu'une attaque ait eu lieu. Aucune reprise dans la presse retrouvée à 18 h 56 UTC."},
  {t:"19 déc. 10:14",terrain:"militaire",ev:"Israël · Cisjordanie",claim:"L'armée israélienne aurait reçu une alerte de renseignement inhabituelle sur une attaque « de grande ampleur » contre des civils israéliens ; dans la nuit, le commandement Centre aurait déployé de nombreux soldats en Cisjordanie et fermé les accès à plusieurs villes, dont Naplouse.",by:[[C,3.0]],k:"fait",r:"levant",actors:[],
@@ -500,7 +506,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-19T18:55Z", "suivies": 72, "confirmees": 41, "dementies": 0, "sans_suite": 12, "en_attente": 19, "taux_confirmation": 77, "avance_mediane_min": 69, "avance_mesures": 2, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-20T02:55Z", "suivies": 75, "confirmees": 41, "dementies": 0, "sans_suite": 12, "en_attente": 22, "taux_confirmation": 77, "avance_mediane_min": 69, "avance_mesures": 2, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
