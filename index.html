@@ -129,7 +129,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2 et 3 déc. 2026 et du 20 déc. 2026</small></div>
+    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2, 3 et 20 déc. 2026</small></div>
     <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
     <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
   </header>
@@ -189,6 +189,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"20 déc. 18:37",terrain:"militaire",ev:"Levant · Désarmement du Hamas",claim:"Le ministre israélien de la Défense aurait dit à des responsables du Conseil de la paix que, si le Hamas n'est pas désarmé sous 90 jours, Israël agira pour le désarmer « par tous les moyens » à sa disposition.",by:[[R,2.5],[R,2.5],[C,3.0]],multi:true,k:"officielle",r:"levant",actors:[],
+  why:"Trois comptes relaient la même déclaration attribuée au ministre, sans enregistrement ni communiqué que nous ayons pu lire. Le délai de 90 jours et la formule exacte ne sont attestés que par ces relais. Une rencontre entre le ministre et le Conseil de la paix était annoncée par la presse quelques jours avant, mais aucune page rapportant cet ultimatum n'a été retrouvée. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
+ {t:"20 déc. 18:09",terrain:"militaire",ev:"Golfe · Houthis, ports saoudiens",claim:"Les Houthis annoncent avoir visé une société gazière et le port de Djeddah, le port de Jazan et une station de pompage de l'oléoduc est-ouest près de Riyad, et affirment avoir causé de gros dégâts et des incendies.",by:[[C,3.5],[C,3.0]],multi:true,k:"officielle",r:"golfe",actors:[],
+  why:"Annonce d'une partie au conflit, relayée par deux analystes. Les dégâts et incendies ne sont que revendiqués : aucune confirmation saoudienne ou indépendante n'est connue de nous. La presse avait rapporté des revendications visant des cibles semblables le 13 déc. ; aucune page sur celle-ci n'a été retrouvée. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
+ {t:"20 déc. 16:31",terrain:"militaire",ev:"Golfe · Iran, F-16 émirati",claim:"Les forces armées iraniennes auraient diffusé des images de la destruction d'un F-16 émirati au-dessus de l'île de Qeshm pendant la récente guerre, des images gardées secrètes jusque-là pour ne pas attiser les tensions.",by:[[C,3.0],[R,2.5]],multi:true,k:"officielle",r:"golfe",actors:[],
+  why:"Affirmation d'une partie au conflit, reprise par un analyste et un relais. Nous n'avons pas pu voir les images ni vérifier l'appareil, la date ou le lieu ; les Émirats n'ont pas, à notre connaissance, reconnu cette perte. Des pertes d'avions près de Qeshm ont déjà été signalées par la presse, mais pas celle-ci. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
  {t:"20 déc. 08:46",terrain:"militaire",ev:"Ukraine · Pont de Crimée",claim:"La voie ferrée du pont de Crimée aurait été touchée dans la nuit par une salve de missiles de croisière ukrainiens Flamingo, dont un aurait frappé la structure porteuse ; le ministère russe des Transports a suspendu le trafic ferroviaire le temps d'une inspection.",by:[[C,3.5],[C,3.5],[R,2.0],[C,3.0]],multi:true,k:"fait",r:"ukraine",actors:[],
   why:"Quatre comptes, dont un relais pro-russe, rapportent l'attaque et la fermeture du trafic ferré, et le ministère russe des Transports est cité pour la suspension. L'usage de missiles Flamingo et l'ampleur des dégâts à la structure ne sont attestés que par ces comptes. La presse a couvert une attaque similaire le 18 déc. ; aucune page sur celle de cette nuit n'a été retrouvée. Aucune reprise dans la presse retrouvée à 18 h 55 UTC."},
  {t:"20 déc. 11:35",terrain:"militaire",ev:"Iran · Téhéran, Safadasht",claim:"Une explosion à Safadasht, à l'ouest de Téhéran, serait un assassinat ciblé qui a tué un spécialiste de haut niveau d'une entreprise technologique iranienne et son chauffeur, selon une agence iranienne ; un démenti ultérieur concerne l'identité d'une autre personne citée.",by:[[R,2.5],[C,3.5],[C,3.0]],multi:true,k:"fait",r:"golfe",actors:[],
@@ -512,7 +518,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-20T18:55Z", "suivies": 78, "confirmees": 41, "dementies": 0, "sans_suite": 12, "en_attente": 25, "taux_confirmation": 77, "avance_mediane_min": 69, "avance_mesures": 2, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-21T02:55Z", "suivies": 81, "confirmees": 41, "dementies": 0, "sans_suite": 12, "en_attente": 28, "taux_confirmation": 77, "avance_mediane_min": 69, "avance_mesures": 2, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
