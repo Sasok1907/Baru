@@ -129,7 +129,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2, 3 déc. et 6 au 24 déc. 2026</small></div>
+    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et du 2 au 24 déc. 2026</small></div>
     <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
     <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
   </header>
@@ -189,6 +189,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"24 déc. 10:02",terrain:"diplomatique",ev:"Autres",claim:"Le ministère turc de la Défense annonce avoir lancé le processus pour renoncer à la propriété des systèmes russes S-400, afin d'ouvrir la voie à la levée des sanctions américaines et à l'achat d'avions F-35 ; le destinataire des systèmes n'est pas précisé.",by:[[C,3.5],[R,2.0]],multi:true,k:"officielle",r:"monde",actors:[],
+  why:"Deux comptes relaient une annonce attribuée au ministère turc de la Défense, sans en donner le texte. Ankara disait déjà vouloir se séparer de ces systèmes et lier ce dossier aux sanctions et aux F-35 : l'annonce d'un processus formellement lancé aujourd'hui n'est pas établie de façon indépendante, ni l'identité du futur acquéreur. Aucune reprise dans la presse retrouvée à 18 h 57 UTC."},
+ {t:"24 déc. 09:08",terrain:"militaire",ev:"Ukraine · Russie",claim:"Russie et Ukraine auraient procédé à un nouvel échange de dépouilles de soldats à la frontière biélorusse : 251 corps remis à l'Ukraine contre 22 reçus par la Russie, selon des médias biélorusses.",by:[[C,3.5],[R,2.5],[R,2.0]],multi:true,k:"fait",r:"ukraine",actors:[],
+  why:"Trois comptes de types différents rapportent les mêmes chiffres en citant des médias biélorusses ; l'échange s'inscrit dans une série d'opérations similaires déjà rapportées ces derniers mois, ce qui rend le fait plausible. Les chiffres exacts n'ont pas été recoupés auprès des deux parties. Aucune reprise dans la presse retrouvée à 18 h 57 UTC."},
+ {t:"24 déc. 06:27",terrain:"militaire",ev:"Golfe · Iran",claim:"La marine des Gardiens de la révolution iraniens affirme avoir détruit ce matin un navire de surface autonome américain dans le détroit d'Ormuz, le quatrième engin américain sans équipage détruit ou capturé selon elle.",by:[[C,3.5],[C,3.0]],multi:true,k:"fait",r:"golfe",actors:[],
+  why:"Deux chaînes relaient la revendication d'une partie au conflit : c'est une affirmation, pas un constat, et aucune confirmation américaine n'est rapportée. Des incidents similaires autour d'engins navals sans équipage dans ce détroit ont déjà été rapportés ces dernières semaines, mais le bilan de quatre engins n'est pas vérifié. Aucune reprise dans la presse retrouvée à 18 h 57 UTC."},
  {t:"24 déc. 02:07",terrain:"militaire",ev:"Golfe · Houthis, sites énergétiques saoudiens",claim:"Les Houthis annoncent trois opérations contre des installations saoudiennes : une centrale électrique de Riyad, une tour de distillation de la raffinerie de Yanbu, où ils disent avoir provoqué un incendie, et la raffinerie de Riyad.",by:[[C,3.5],[C,3.0]],multi:true,partyOnly:true,k:"officielle",r:"golfe",actors:[],
   why:"Deux comptes relaient une revendication des Houthis : elle émane d'une partie au conflit, sans confirmation indépendante des dégâts ni des cibles touchées. Un autre compte signale par ailleurs un incendie détecté par satellite dans l'est de l'Arabie saoudite, sans lien établi avec cette revendication. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
  {t:"24 déc. 01:40",terrain:"militaire",ev:"Golfe · Koweït et Bahreïn, alertes",claim:"Des alertes sont signalées à Bahreïn face à une menace de missiles ou de drones iraniens, et des informations non confirmées font état d'une attaque de drones iraniens contre la base aérienne américaine d'Ali Al-Salem, au Koweït.",by:[[C,3.5],[C,3.0],[R,2.5]],multi:true,k:"fait",r:"golfe",actors:[],
@@ -556,7 +562,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-24T02:55Z", "suivies": 100, "confirmees": 42, "dementies": 0, "sans_suite": 12, "en_attente": 46, "taux_confirmation": 78, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-24T18:55Z", "suivies": 103, "confirmees": 42, "dementies": 0, "sans_suite": 12, "en_attente": 49, "taux_confirmation": 78, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
