@@ -129,7 +129,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2, 3 déc. et 6 au 23 déc. 2026</small></div>
+    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2, 3 déc. et 6 au 24 déc. 2026</small></div>
     <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
     <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
   </header>
@@ -189,6 +189,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"24 déc. 02:07",terrain:"militaire",ev:"Golfe · Houthis, sites énergétiques saoudiens",claim:"Les Houthis annoncent trois opérations contre des installations saoudiennes : une centrale électrique de Riyad, une tour de distillation de la raffinerie de Yanbu, où ils disent avoir provoqué un incendie, et la raffinerie de Riyad.",by:[[C,3.5],[C,3.0]],multi:true,partyOnly:true,k:"officielle",r:"golfe",actors:[],
+  why:"Deux comptes relaient une revendication des Houthis : elle émane d'une partie au conflit, sans confirmation indépendante des dégâts ni des cibles touchées. Un autre compte signale par ailleurs un incendie détecté par satellite dans l'est de l'Arabie saoudite, sans lien établi avec cette revendication. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
+ {t:"24 déc. 01:40",terrain:"militaire",ev:"Golfe · Koweït et Bahreïn, alertes",claim:"Des alertes sont signalées à Bahreïn face à une menace de missiles ou de drones iraniens, et des informations non confirmées font état d'une attaque de drones iraniens contre la base aérienne américaine d'Ali Al-Salem, au Koweït.",by:[[C,3.5],[C,3.0],[R,2.5]],multi:true,k:"fait",r:"golfe",actors:[],
+  why:"Trois comptes signalent les alertes à Bahreïn ; deux évoquent l'attaque contre la base koweïtienne, présentée comme non confirmée. Ni dégâts ni bilan ne sont établis. Ce secteur a déjà été visé ces dernières semaines selon plusieurs comptes. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
+ {t:"23 déc. 21:01",terrain:"diplomatique",ev:"Ukraine · Trêve de Noël",claim:"La trêve de 48 heures entre la Russie et l'Ukraine à l'occasion de Noël est entrée en vigueur.",by:[[C,3.5],[C,3.0],[R,2.0]],multi:true,k:"fait",r:"ukraine",actors:[],
+  why:"Trois comptes annoncent le début de la trêve, dont la tenue réelle reste à observer sur le terrain. Moscou avait annoncé mi-décembre, par son ministère de la Défense, trois pauses de 48 heures pendant les fêtes. Aucune reprise dans la presse retrouvée du démarrage effectif à 02 h 55 UTC."},
  {t:"23 déc. 17:43",terrain:"militaire",ev:"Irak · Exportations de pétrole de Bassora",claim:"L'Irak n'aurait pas pu exporter de pétrole par les ports de Bassora aujourd'hui, après une série d'attaques contre des pétroliers au large de ses côtes ; Bagdad dit enquêter sur les auteurs et aurait chargé un responsable irakien de se rendre à Téhéran.",by:[[C,3.5],[C,3.0]],multi:true,k:"officielle",r:"levant",actors:[],
   why:"Deux chaînes relaient l'information, qui renvoie à un média régional, et évoquent une annonce du gouvernement irakien. L'arrêt des chargements et le déplacement vers l'Iran ne sont pas confirmés de façon indépendante, et l'identité des auteurs des attaques reste inconnue. Une chaîne rapporte en parallèle, de source anonyme, que l'Iran refuserait désormais le passage sûr du pétrole irakien par le détroit d'Ormuz : cela reste non établi. Des attaques et arrêts de chargement à Bassora avaient déjà été rapportés les jours précédents. Aucune reprise dans la presse retrouvée pour les faits du jour à 18 h 56 UTC."},
  {t:"23 déc. 14:37",terrain:"militaire",ev:"Finlande · Drone venu de Russie",claim:"Un engin aérien chargé d'explosifs serait entré en Finlande depuis la Russie et aurait été abattu par un missile air-air tiré depuis l'un des deux chasseurs F/A-18 qui le suivaient ; les autorités finlandaises enquêteraient encore sur sa nature.",by:[[C,3.0]],k:"fait",r:"ukraine",actors:[],
@@ -550,7 +556,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-23T18:55Z", "suivies": 97, "confirmees": 42, "dementies": 0, "sans_suite": 12, "en_attente": 43, "taux_confirmation": 78, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-24T02:55Z", "suivies": 100, "confirmees": 42, "dementies": 0, "sans_suite": 12, "en_attente": 46, "taux_confirmation": 78, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
