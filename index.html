@@ -189,6 +189,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"26 déc. 16:04",terrain:"militaire",ev:"Afrique · Sahel · Maghreb",claim:"L'armée tchadienne dit avoir subi de lourdes pertes dans la nuit du 24 au 25 décembre face à Boko Haram lors d'un raid transfrontalier : 56 morts et 145 blessés dans ses rangs. Le président tchadien affirme que les assaillants sont repartis au Niger.",by:[[C,3.5]],k:"officielle",r:"afrique",actors:[],
+  why:"Le bilan est attribué à l'armée et au président tchadiens, relayés par un seul compte, qui cite lui-même une agence. Nous n'avons pas retrouvé la page de cette agence et ne pouvons confirmer ni le lieu exact, ni le bilan, ni le repli au Niger. Aucune reprise dans la presse retrouvée à 19 h 00 UTC."},
+ {t:"26 déc. 07:41",terrain:"militaire",ev:"États-Unis · Cuba",claim:"Au moins seize avions ravitailleurs de l'armée de l'air américaine se seraient posés en Floride (huit KC-135 et huit KC-46A) et d'autres convergeraient vers l'État, dans un contexte de rumeurs d'action militaire américaine contre Cuba.",by:[[C,3.5],[R,2.0],[C,3.0]],multi:true,k:"fait",r:"monde",actors:[],
+  why:"Trois comptes, dont un classé pro-russe, rapportent des suivis de vols et d'atterrissages ; ces données de suivi sont consultables mais nous ne les avons pas vérifiées nous-mêmes. Le lien avec une opération contre Cuba n'est qu'une hypothèse ; aucune annonce officielle. Aucune reprise dans la presse retrouvée à 19 h 00 UTC."},
+ {t:"26 déc. 11:52",terrain:"militaire",ev:"Irak · Milices",claim:"La milice irakienne Kataëb Hezbollah, soutenue par l'Iran, annonce de nouvelles menaces visant des sociétés liées au Premier ministre irakien Al-Zaidi et l'ambassade américaine à Bagdad, et demande aux habitants de s'en tenir à 250 m de celle-ci.",by:[[C,3.5]],k:"officielle",r:"levant",actors:[],
+  why:"Une déclaration de la milice, relayée par un seul compte ; nous n'avons pas vu le communiqué d'origine. Aucune attaque n'est signalée à ce stade. Aucune reprise dans la presse retrouvée à 19 h 00 UTC."},
  {t:"25 déc. 22:12",terrain:"militaire",ev:"Ukraine · Kyiv, missiles balistiques",claim:"Deux comptes relaient des signalements de missiles balistiques russes en route vers Kyiv, jusqu'à dix selon l'un d'eux, visant des infrastructures énergétiques ; des explosions seraient signalées dans la capitale.",by:[[R,2.5],[R,2.0]],multi:true,relayOnly:true,k:"fait",r:"ukraine",actors:[],
   why:"Deux comptes relaient des signalements sans citer de source locale ni d'autorité : la salve, le nombre de missiles, le type exact et les cibles ne sont pas établis, et aucun dégât ni bilan n'est connu. Les deux comptes sont de tendance prorusse. Aucune alerte officielle ukrainienne n'est citée. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
  {t:"25 déc. 20:37",terrain:"militaire",ev:"Finlande · Espace aérien, Porvoo",claim:"Le ministère finlandais de la Défense dit soupçonner un aéronef militaire russe d'avoir violé l'espace aérien du pays au large de Porvoo, dans le golfe de Finlande, vendredi soir ; une enquête a été ouverte immédiatement et au moins un chasseur aurait décollé.",by:[[R,2.5],[C,3.5]],multi:true,k:"officielle",r:"ukraine",actors:[],
@@ -578,7 +584,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-26T02:56Z", "suivies": 111, "confirmees": 42, "dementies": 0, "sans_suite": 12, "en_attente": 57, "taux_confirmation": 78, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-26T18:55Z", "suivies": 114, "confirmees": 42, "dementies": 0, "sans_suite": 12, "en_attente": 60, "taux_confirmation": 78, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
