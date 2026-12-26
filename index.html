@@ -129,7 +129,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2 et 3 déc. 2026, puis du 25 déc. 2026</small></div>
+    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2, 3 et 26 déc. 2026</small></div>
     <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
     <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
   </header>
@@ -189,6 +189,10 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"25 déc. 22:12",terrain:"militaire",ev:"Ukraine · Kyiv, missiles balistiques",claim:"Deux comptes relaient des signalements de missiles balistiques russes en route vers Kyiv, jusqu'à dix selon l'un d'eux, visant des infrastructures énergétiques ; des explosions seraient signalées dans la capitale.",by:[[R,2.5],[R,2.0]],multi:true,relayOnly:true,k:"fait",r:"ukraine",actors:[],
+  why:"Deux comptes relaient des signalements sans citer de source locale ni d'autorité : la salve, le nombre de missiles, le type exact et les cibles ne sont pas établis, et aucun dégât ni bilan n'est connu. Les deux comptes sont de tendance prorusse. Aucune alerte officielle ukrainienne n'est citée. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
+ {t:"25 déc. 20:37",terrain:"militaire",ev:"Finlande · Espace aérien, Porvoo",claim:"Le ministère finlandais de la Défense dit soupçonner un aéronef militaire russe d'avoir violé l'espace aérien du pays au large de Porvoo, dans le golfe de Finlande, vendredi soir ; une enquête a été ouverte immédiatement et au moins un chasseur aurait décollé.",by:[[R,2.5],[C,3.5]],multi:true,k:"officielle",r:"ukraine",actors:[],
+  why:"Deux comptes rapportent une déclaration attribuée au ministère finlandais de la Défense : la violation est seulement soupçonnée, l'appareil n'est pas identifié et la Russie n'a pas réagi à ce stade. Le contexte est tendu après l'engin abattu au-dessus de la Finlande le 23 décembre, mais rien ne lie les deux épisodes. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
  {t:"25 déc. 17:53",terrain:"militaire",ev:"Golfe · Koweït, attaque de drones",claim:"Le ministère koweïtien des Affaires étrangères aurait confirmé que l'attaque de drones de la nuit dernière a été lancée par des groupes irakiens proches de l'Iran, et appellerait le gouvernement irakien à agir.",by:[[C,3.5],[C,3.0]],multi:true,k:"officielle",r:"golfe",actors:[],
   why:"Deux comptes d'analyse rapportent une position attribuée au ministère koweïtien, sans en citer le texte ni la date exacte. L'attribution à des groupes armés en Irak reste donc à vérifier auprès d'un communiqué officiel ; ni dégâts ni bilan ne sont indiqués. D'autres attaques de ce type ont été signalées depuis des semaines. Aucune reprise dans la presse retrouvée à 18 h 55 UTC."},
  {t:"25 déc. 12:24",terrain:"militaire",ev:"Soudan · Frontière éthiopienne, Gedaref",claim:"L'armée soudanaise affirme combattre des combattants des Forces de soutien rapide entrés ce matin depuis l'Éthiopie dans l'État de Gedaref, des tirs nourris étant signalés côté éthiopien ; la veille, le Premier ministre éthiopien aurait dit que ces éléments avaient reçu l'ordre de s'éloigner de la frontière.",by:[[R,2.5],[C,3.5]],multi:true,contested:true,k:"officielle",r:"afrique",actors:[],
@@ -574,7 +578,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-25T18:55Z", "suivies": 109, "confirmees": 42, "dementies": 0, "sans_suite": 12, "en_attente": 55, "taux_confirmation": 78, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-26T02:56Z", "suivies": 111, "confirmees": 42, "dementies": 0, "sans_suite": 12, "en_attente": 57, "taux_confirmation": 78, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
