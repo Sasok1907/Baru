@@ -189,6 +189,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"27 déc. 16:37",terrain:"militaire",ev:"Afrique · Sahel · Maghreb",claim:"Le Conseil de sécurité et de défense du Soudan déclare officiellement l'Éthiopie « État agresseur », à la suite d'une attaque que Khartoum dit venue du territoire éthiopien.",by:[[R,2.5],[C,3.5],[C,3.0]],multi:true,k:"officielle",r:"afrique",actors:[],
+  why:"Trois comptes de types différents relaient une décision attribuée à un organe officiel soudanais, partie prenante dans la tension avec Addis-Abeba. La désignation formelle est annoncée ; l'attaque en cause, son auteur et ses éventuelles conséquences ne sont pas détaillés, et aucune réaction éthiopienne n'est connue. Des accusations soudanaises antérieures contre l'Éthiopie existent, mais cette déclaration précise n'a pas été retrouvée ailleurs. Aucune reprise dans la presse retrouvée à 18 h 55 UTC."},
+ {t:"27 déc. 08:53",terrain:"militaire",ev:"Ukraine · Russie",claim:"Une usine de composants électroniques pour missiles à Karatchev, dans la région de Briansk, aurait été touchée par au moins deux missiles balistiques ukrainiens FP-7 lors d'une frappe combinée.",by:[[C,3.5],[R,2.5],[C,3.0]],multi:true,k:"fait",r:"ukraine",actors:[],
+  why:"Trois comptes (deux chaînes d'analyse, un relais) rapportent la frappe. L'usine, déjà visée en 2025, fournit du câblage et des connecteurs pour des missiles russes. Les dégâts, le nombre exact de missiles et toute confirmation officielle, ukrainienne ou russe, ne sont pas établis. Aucune reprise dans la presse retrouvée à 18 h 55 UTC."},
+ {t:"27 déc. 07:37",terrain:"militaire",ev:"Golfe · Iran",claim:"Les Houthis auraient frappé une centrale électrique à Djeddah, en Arabie saoudite, avec des missiles balistiques et des drones ; un important incendie est signalé.",by:[[C,3.0],[R,2.5]],multi:true,k:"fait",r:"golfe",actors:[],
+  why:"Deux comptes relaient la frappe, dont l'un proche du camp pro-russe ; le second la reprend plusieurs heures plus tard. Cela s'inscrit dans une série d'attaques houthies sur des sites énergétiques saoudiens. Ni les autorités saoudiennes ni les Houthis n'ont été retrouvés sur ce fait précis ; l'ampleur des dégâts n'est pas établie. Aucune reprise dans la presse retrouvée à 18 h 55 UTC."},
  {t:"26 déc. 19:28",terrain:"militaire",ev:"Liban · Frappe israélienne, Mont-Liban",claim:"L'armée israélienne dit avoir frappé un haut responsable militaire du Hezbollah dans le Mont-Liban, au sud de Beyrouth, pour écarter une « menace imminente ». Des médias israéliens et plusieurs comptes avancent qu'il s'agirait du chef d'état-major du mouvement ; la mort de la cible n'est pas confirmée.",by:[[C,3.0],[C,3.0],[R,2.5],[R,2.0],[R,2.0]],multi:true,k:"officielle",r:"levant",actors:[],
   why:"La frappe est annoncée par l'armée israélienne elle-même, partie au conflit, et plusieurs comptes la relaient. L'identité de la cible vient de médias israéliens cités par des relais ; l'armée parle seulement d'une mort probable et attend une confirmation. Le Hezbollah n'a pas réagi dans les posts retrouvés. Aucune reprise dans la presse retrouvée à 03 h 00 UTC."},
  {t:"26 déc. 21:43",terrain:"diplomatique",ev:"Russie · Aéroports de Moscou",claim:"Tous les aéroports de Moscou seraient à l'arrêt, sans arrivée ni départ, selon l'agence russe de l'aviation civile.",by:[[C,3.5],[R,2.0]],multi:true,k:"officielle",r:"ukraine",actors:[],
@@ -590,7 +596,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-27T02:54Z", "suivies": 117, "confirmees": 42, "dementies": 0, "sans_suite": 12, "en_attente": 63, "taux_confirmation": 78, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-27T18:55Z", "suivies": 120, "confirmees": 42, "dementies": 0, "sans_suite": 12, "en_attente": 66, "taux_confirmation": 78, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
