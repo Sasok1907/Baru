@@ -129,7 +129,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2, 3, 28 et 29 déc. 2026</small></div>
+    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2, 3 déc. et du 29 déc. 2026</small></div>
     <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
     <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
   </header>
@@ -189,6 +189,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"29 déc. 16:51",terrain:"militaire",ev:"Soudan · El Gallabat, radar des FSR",claim:"Un compte relais affirme que l'armée soudanaise a détruit avec un drone Akinci, depuis 43 km de distance, un radar de fabrication chinoise de type JY-11 que les Forces de soutien rapide auraient reçu des Émirats, lors d'une frappe près d'El Gallabat, à la frontière éthiopienne.",by:[[R,2.5]],relayOnly:true,k:"fait",r:"afrique",actors:[],
+  why:"Un seul relais rapporte l'information, sans image ni communiqué que nous ayons pu consulter. La provenance émiratie du radar est une affirmation de la source, non établie. Le lieu s'inscrit dans les combats signalés ces derniers jours à la frontière éthiopienne (Gedaref). Aucune reprise dans la presse retrouvée à 18 h 55 UTC."},
+ {t:"29 déc. 16:30",terrain:"militaire",ev:"Liban · Beyrouth, cause de l'explosion",claim:"Selon une chaîne d'information américaine, l'explosion qui a secoué Beyrouth la semaine dernière ne viendrait pas d'un incident dans une usine de chaussures, comme l'avaient dit le Hezbollah et les autorités libanaises, mais d'un dysfonctionnement de munitions sur un site de drones du Hezbollah situé sous l'immeuble.",by:[[C,3.5],[C,3.0],[C,3.0]],multi:true,k:"fait",r:"levant",actors:[],
+  why:"Trois comptes d'analyse relaient le même reportage ; nous n'avons pas pu lire la source d'origine ni ses éléments de preuve. Un autre compte avait signalé plus tôt dans la matinée une possible frappe israélienne dans la banlieue sud, sans confirmation de l'armée israélienne, et noté que l'usine citée par le Hezbollah serait fermée depuis 2024. Les deux versions sont contradictoires et aucune n'est établie. Aucune reprise dans la presse retrouvée à 18 h 55 UTC."},
+ {t:"29 déc. 15:41",terrain:"diplomatique",ev:"Cuba · Conseil de sécurité de l'ONU",claim:"Lors de la réunion d'urgence du Conseil de sécurité sur les frappes américaines à Cuba, l'ambassadeur russe rejette la justification de Washington et affirme que Cuba n'a ni développé ni acquis d'armes offensives ; la Chine condamne l'attaque, et l'ambassadeur américain défend l'opération en refusant toute capacité militaire offensive près des côtes américaines.",by:[[R,2.5],[R,2.5],[C,3.0]],multi:true,k:"officielle",r:"monde",actors:[],
+  why:"Ce sont des déclarations de diplomates en séance, rapportées par plusieurs comptes de types différents, sans texte intégral que nous ayons pu consulter. La séance avait été demandée par la Russie et la Chine. Les accusations américaines sur des armes offensives cubaines ne sont pas vérifiées de façon indépendante. Aucune reprise dans la presse retrouvée à 18 h 55 UTC."},
  {t:"29 déc. 01:38",terrain:"diplomatique",ev:"Cuba · États-Unis, ambassade de La Havane",claim:"Selon une chaîne d'information américaine relayée par plusieurs comptes d'analyse, les autorités cubaines auraient laissé aux diplomates américains 72 à 96 heures pour fermer l'ambassade de La Havane et quitter le pays, après la rupture des relations. Faute de vols commerciaux, l'armée américaine pourrait devoir les évacuer.",by:[[C,3.5],[C,3.0],[C,3.0]],multi:true,k:"fait",r:"monde",actors:[],
   why:"Trois comptes d'analyse relaient le même propos, attribué à une chaîne américaine ; aucun ne cite de texte officiel cubain ou américain. Le délai exact, la date de départ et l'éventuel recours à l'armée restent à confirmer (le conditionnel est celui de la source). La rupture des relations a été annoncée par le président cubain dans la soirée du 28 décembre, après les frappes américaines. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
  {t:"28 déc. 23:37",terrain:"militaire",ev:"Golfe · Iran, détroit d'Ormuz",claim:"Le commandement militaire américain pour le Moyen-Orient aurait frappé un drone naval iranien qui tentait, selon lui, de poser des mines dans le détroit d'Ormuz ; la vidéo diffusée montre le même engin touché à deux reprises.",by:[[C,3.5],[C,3.5],[C,3.0],[R,2.0]],multi:true,contested:true,k:"fait",r:"golfe",actors:[],
@@ -614,7 +620,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-29T02:54Z", "suivies": 129, "confirmees": 42, "dementies": 0, "sans_suite": 64, "en_attente": 23, "taux_confirmation": 40, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-29T18:55Z", "suivies": 132, "confirmees": 42, "dementies": 0, "sans_suite": 64, "en_attente": 26, "taux_confirmation": 40, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
