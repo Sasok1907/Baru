@@ -129,7 +129,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2 et 3 déc. 2026 et du 30 déc. 2026</small></div>
+    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2 et 3 déc. 2026 et des 30 et 31 déc. 2026</small></div>
     <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
     <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
   </header>
@@ -189,6 +189,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"31 déc. 00:46",terrain:"militaire",ev:"Golfe · Iran",claim:"L'armée de l'air iranienne aurait fait décoller des chasseurs, qui survoleraient le sud et l'ouest de l'Iran, tandis qu'un F-16 américain aurait été repéré en vol vers le nord, en direction du détroit d'Ormuz.",by:[[C,3.5],[R,2.0]],multi:true,k:"fait",r:"golfe",actors:[],
+  why:"Un analyste et un relais, d'orientation pro-russe pour l'un d'eux, rapportent ces mouvements aériens, qui semblent tirés de suivis de vol et de rapports de terrain. Établi : ces deux comptes le disent. Non établi : le nombre d'appareils, leur mission, et le lien entre les deux mouvements ; ni Téhéran ni Washington n'ont rien annoncé dans ce que nous avons consulté. Aucune reprise dans la presse retrouvée à 2 h 55 UTC."},
+ {t:"30 déc. 23:05",terrain:"militaire",ev:"Arabie saoudite · Riyad",claim:"Les Houthis auraient lancé un ordre d'évacuation visant une tour commerciale de Riyad, puis, moins de quinze minutes plus tard, tiré un missile balistique vers la capitale saoudienne ; la coalition saoudienne annonce avoir intercepté un missile balistique houthi lancé vers la région de Riyad.",by:[[C,3.5],[C,3.0],[R,2.5]],multi:true,k:"fait",r:"golfe",actors:[],
+  why:"Trois comptes relaient l'enchaînement : l'avertissement d'évacuation, le tir, puis l'annonce d'interception attribuée à la coalition, qui est partie au conflit. Établi : l'annonce d'une interception par la coalition. Non établi : l'authenticité de l'ordre d'évacuation, le point de chute des débris, d'éventuels dégâts ou victimes. Aucune reprise dans la presse retrouvée à 2 h 55 UTC (les pages trouvées concernent des tirs antérieurs)."},
+ {t:"30 déc. 19:53",terrain:"militaire",ev:"Levant · Syrie, zone tampon",claim:"L'armée israélienne indique que des soldats en patrouille dans la zone tampon du sud de la Syrie ont essuyé des tirs de combattants non identifiés, sans blessé ; des ratissages ont ensuite été menés avec l'appui de l'aviation israélienne.",by:[[C,3.5],[C,3.0]],multi:true,k:"officielle",r:"levant",actors:[],
+  why:"Deux analystes relaient un communiqué attribué à l'armée israélienne, partie prenante dans cette zone ; aucune source syrienne n'est citée. Établi : la déclaration israélienne. Non établi : l'identité des tireurs, le résultat des ratissages, d'éventuelles pertes côté syrien. Des incidents comparables ont déjà été rapportés dans la zone, mais aucune reprise de celui-ci n'a été retrouvée dans la presse à 2 h 55 UTC."},
  {t:"30 déc. 15:10",terrain:"diplomatique",ev:"Ukraine · Russie",claim:"Vladimir Poutine et Donald Trump seraient convenus de tenir en janvier un nouveau cycle de pourparlers sur l'Ukraine aux Émirats arabes unis, avec des négociateurs américains, selon le conseiller diplomatique du Kremlin Iouri Ouchakov.",by:[[R,2.5],[R,2.0],[R,2.0],[C,3.0]],multi:true,k:"officielle",r:"ukraine",actors:[],
   why:"Quatre comptes rapportent la déclaration attribuée à un conseiller du Kremlin, à la suite d'un entretien téléphonique entre les deux présidents ; plusieurs sont du même camp, donc une seule source indépendante. Établi : la déclaration russe. Non établi : la date précise, le format et la participation de Kiev, que les posts ne détaillent pas. Aucune reprise dans la presse retrouvée à 18 h 57 UTC."},
  {t:"30 déc. 13:55",terrain:"diplomatique",ev:"Ukraine · Russie",claim:"Après un appel avec Vladimir Poutine, Donald Trump annonce un échange de 1 404 prisonniers entre la Russie et l'Ukraine, 702 de chaque côté, prévu demain avant le Nouvel An, et affirme que Moscou en a déjà libéré 1 000.",by:[[C,3.5],[R,2.0],[C,3.0],[C,3.0],[R,2.0]],multi:true,k:"officielle",r:"ukraine",actors:[],
@@ -630,7 +636,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2026-12-30T18:55Z", "suivies": 137, "confirmees": 42, "dementies": 0, "sans_suite": 64, "en_attente": 31, "taux_confirmation": 40, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2026-12-31T02:55Z", "suivies": 140, "confirmees": 42, "dementies": 0, "sans_suite": 64, "en_attente": 34, "taux_confirmation": 40, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
