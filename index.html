@@ -129,7 +129,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2 et 3 déc. 2026 et du 1er janv. 2027</small></div>
+    <div class="brand"><h1>Barû</h1><small>démonstration · données du 8 au 15 nov., du 29 nov. et des 2 et 3 déc. 2026 · 1er janv. 2027</small></div>
     <p class="lede">Chaque information qui circule reçoit une note de confiance, calculée à partir de la fiabilité de ceux qui la portent.</p>
     <p class="notice"><b>Démonstration.</b> Le fil ci-dessous suit l'actualité militaire et diplomatique de la zone WANA, du Sahel et de la guerre Ukraine/Russie. Les réputations de sources qui alimentent le calcul reposent encore sur peu d'événements : les notes illustrent la méthode, elles ne font pas autorité.</p>
   </header>
@@ -189,6 +189,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 /* by: [type de source, réputation /5]. Les sources suivies ne sont pas nommées dans la page. */
 const A="Agence",J="Journaliste à sources",C="Analyste",R="Relais";
 const FEED=[
+ {t:"1 janv. 17:33",terrain:"militaire",ev:"Golfe · Iran",claim:"Donald Trump a parlé jeudi avec le Premier ministre israélien Gadi Eisenkot tandis qu'il envisage une nouvelle action militaire contre l'Iran ; il doit réunir son équipe de sécurité nationale vendredi. Il juge qu'il n'y a « rien d'imminent » mais que l'Iran « se comporte mal », et Israël se joindrait à d'éventuelles frappes.",by:[[R,2.5],[R,2.5],[C,3.5]],multi:true,k:"officielle",r:"golfe",actors:[],
+  why:"Propos attribués au président américain et à un responsable américain, repris par plusieurs comptes de types différents. Ce qui est établi : un entretien avec le Premier ministre israélien et une réunion de sécurité prévue vendredi. Ne l'est pas : une décision de frappe, ni la participation effective d'Israël, qui reste une anticipation. Aucune reprise dans la presse retrouvée à 18 h 56 UTC."},
+ {t:"1 janv. 17:30",terrain:"militaire",ev:"Golfe · Iran",claim:"Le ministère britannique des Affaires étrangères annonce retirer temporairement le personnel de son ambassade en Iran, en raison de la situation sécuritaire.",by:[[C,3.5],[C,3.0],[R,2.5]],multi:true,k:"officielle",r:"golfe",actors:[],
+  why:"Annonce attribuée à un ministère, relayée par trois comptes de types différents. Le retrait est présenté comme temporaire ; ni le nombre d'agents concernés ni le calendrier ne sont précisés. Aucune reprise dans la presse retrouvée à 18 h 56 UTC."},
+ {t:"1 janv. 17:21",terrain:"militaire",ev:"Golfe · Iran",claim:"Un hélicoptère de la police iranienne aurait disparu et serait supposé écrasé près de Mehriz, dans la province de Yazd ; une équipe de recherche et de sauvetage serait déployée mais sans contact avec l'appareil.",by:[[C,3.0],[C,3.0]],multi:true,k:"fait",r:"golfe",actors:[],
+  why:"Deux analystes relaient l'information, sans source officielle ni bilan. Rien n'établit la cause de la disparition, ni l'état de l'équipage. Aucune reprise dans la presse retrouvée à 18 h 56 UTC."},
  {t:"31 déc. 23:00",terrain:"militaire",ev:"Golfe · Iran",claim:"Des explosions sont signalées dans la nuit à Bandar Abbas, sur l'île de Qeshm et près de Sirik, dans le sud de l'Iran, des témoins évoquant d'abord des frappes américaines ; le commandement militaire américain et les autorités de la province d'Hormozgan démentent toute frappe ou tout impact.",by:[[R,2.5],[C,3.5],[C,3.0],[R,2.5],[R,2.0],[C,3.0]],multi:true,contested:true,k:"fait",r:"golfe",actors:[],
   why:"Plusieurs comptes de types différents rapportent des détonations et des bruits de chasseurs dans la province d'Hormozgan, sans image exploitable d'impact. Les deux démentis, côté américain et côté iranien, vont dans le même sens : rien n'est établi sur l'origine des explosions, qui pourraient être des tirs de défense ou autre chose. Aucune reprise dans la presse retrouvée à 02 h 55 UTC."},
  {t:"31 déc. 16:54",terrain:"militaire",ev:"Levant",claim:"Des manifestants pro-Hezbollah auraient lancé une grenade sur des militaires libanais près de l'Université américaine de Beyrouth, faisant une dizaine de blessés ; des informations préliminaires évoquent aussi un soldat tué, non confirmé.",by:[[C,3.5],[R,2.0],[C,3.0]],multi:true,k:"fait",r:"levant",actors:[],
@@ -648,7 +654,7 @@ function renderFeed(){
 }
 renderFilters();renderFeed();
 
-const BILAN={"mis_a_jour": "2027-01-01T02:55Z", "suivies": 146, "confirmees": 42, "dementies": 0, "sans_suite": 64, "en_attente": 40, "taux_confirmation": 40, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
+const BILAN={"mis_a_jour": "2027-01-01T18:54Z", "suivies": 149, "confirmees": 42, "dementies": 0, "sans_suite": 64, "en_attente": 43, "taux_confirmation": 40, "avance_mediane_min": 50, "avance_mesures": 3, "echantillon_reduit": false};
 (function(){
   const g=document.getElementById('bilan-grid'),n=document.getElementById('bilan-note');
   const dur=m=>m==null?null:(m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min');
